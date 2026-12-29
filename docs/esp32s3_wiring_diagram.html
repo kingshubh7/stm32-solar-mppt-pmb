@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ESP32-S3 ↔ STM32 Solar PMB Wiring</title>
+<style>
+  :root{--bg:#0b1016;--card:#131b24;--bd:#243347;--tx:#eef2f6;--mu:#94a3b8;--ac:#38bdf8}
+  *{box-sizing:border-box} body{margin:0;padding:12px;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,sans-serif}
+  h1{margin:0;font-size:15.5px} .sub{font-size:11px;color:var(--mu);margin:2px 0 10px}
+  .tabs{display:flex;gap:6px;margin-bottom:10px}
+  .tabs button{flex:1;padding:8px 6px;border-radius:8px;border:1px solid var(--bd);background:#0f172a;color:var(--mu);font-size:11.5px;font-weight:700;cursor:pointer}
+  .tabs button.sel{background:#0284c7;color:#fff;border-color:#38bdf8}
+  .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:10px;overflow-x:auto}
+  .card h3{margin:0 0 6px;font-size:11px;color:var(--ac);text-transform:uppercase;letter-spacing:.04em}
+  svg{width:100%;height:auto;display:block}
+  table{width:100%;border-collapse:collapse;font-size:11px}
+  th,td{padding:6px 5px;border-bottom:1px solid #1e293b;text-align:left}
+  th{color:#7dd3fc;font-size:10px;text-transform:uppercase}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  .warn{background:#2d1a0a;border:1px solid #b45309;color:#fde68a;border-radius:8px;padding:8px 10px;font-size:11px;line-height:1.45;margin-bottom:10px}
+  code{background:#091119;border:1px solid #243347;padding:1px 5px;border-radius:5px;font-size:10.5px;color:#7dd3fc}
+</style>
+</head>
+<body>
+  <h1>ESP32-S3 ↔ STM32 Solar PMB Wiring</h1>
+  <div class="sub">Exact connector pins verified from <code>.kicad_pcb</code> &amp; <code>esp32s3_dashboard/src/pmb_link.h</code></div>
+  <div class="tabs">
+    <button id="t3" class="sel" onclick="show('v3')">v3.0 RS485</button>
+    <button id="t2" onclick="show('v2')">v2.0 J11</button>
+    <button id="t1" onclick="show('v1')">v1.0 J5</button>
+  </div>
+  <div class="card" id="diag"></div>
+  <div class="warn" id="warnBox"></div>
+  <div class="card"><h3>Exact Pin-to-Pin Table</h3><table id="tbl"></table></div>
+  <div class="card"><h3>Power-Up Sequence &amp; Flash Command</h3><div id="cmdBox" style="font-size:11px;line-height:1.6"></div></div>
+<script>
+const DATA = {
+  v3: {
+    warn: '<b>Important (v3.0):</b> Use a <b>3.3V</b> RS485 module (<b>MAX3485 / SP3485</b>), <b>NOT 5V MAX485</b> (ESP32-S3 GPIOs are not 5V tolerant). <code>+5V_AUX_OUT</code> has a <b>200 mA PPTC fuse</b> — power ESP32-S3 from USB-C or an external 5V/1A buck sharing GND.',
+    cmd: '<b>①</b> Connect Battery (<code>J_BAT</code>) → <b>②</b> Load (<code>J_LOAD</code>) → <b>③</b> Solar PV (<code>J_PV</code>, 24–60V max).<br>Flash: <code>pio run -d esp32s3_dashboard -e esp32s3_v3_rs485 -t upload</code><br>Wi-Fi AP: <b>SolarPMB-v3</b> · Pass: <code>solarpmb25</code> · URL: <code>http://192.168.4.1</code>',
+    rows: [
+      ['#f97316','J_COM Pin 1 (RS485_A)','MAX3485 A','Twisted pair'],
+      ['#38bdf8','J_COM Pin 2 (RS485_B)','MAX3485 B','Twisted pair'],
+      ['#ef4444','J_COM Pin 3 (+5V_AUX_OUT)','— (NC or ext buck)','200mA PPTC max!'],
+      ['#cbd5e1','J_COM Pin 4 (GND)','MAX3485 + ESP32 GND','Common GND'],
+      ['#a78bfa','ESP32-S3 3V3','MAX3485 VCC','Must be 3.3V'],
+      ['#22c55e','ESP32-S3 GPIO18 (RX)','MAX3485 RO','9600 8N1'],
+      ['#facc15','ESP32-S3 GPIO17 (TX)','MAX3485 DI','9600 8N1'],
+      ['#f472b6','ESP32-S3 GPIO16','MAX3485 DE + ~RE tied','Auto TX/RX dir'],
+    ],
+    svg: `<svg viewBox="0 0 680 250">
+      <rect x="6" y="18" width="175" height="205" rx="8" fill="#172033" stroke="#f59e0b" stroke-width="1.6"/>
+      <text x="93" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#fde68a">STM32 v3.0</text>
+      <text x="93" y="55" text-anchor="middle" font-size="10" fill="#94a3b8">J_COM (RS485)</text>
+      <text x="171" y="92" text-anchor="end" font-size="11" font-weight="700" fill="#f97316">1 RS485_A</text>
+      <text x="171" y="126" text-anchor="end" font-size="11" font-weight="700" fill="#38bdf8">2 RS485_B</text>
+      <text x="171" y="160" text-anchor="end" font-size="10.5" font-weight="700" fill="#ef4444">3 +5V_AUX*</text>
+      <text x="171" y="194" text-anchor="end" font-size="11" font-weight="700" fill="#cbd5e1">4 GND</text>
+      <rect x="255" y="28" width="170" height="185" rx="8" fill="#1b263b" stroke="#22c55e" stroke-width="1.6"/>
+      <text x="340" y="50" text-anchor="middle" font-size="12" font-weight="800" fill="#86efac">MAX3485 / SP3485</text>
+      <text x="340" y="64" text-anchor="middle" font-size="9.5" fill="#fde047">3.3V MODULE ONLY</text>
+      <text x="266" y="92" font-size="11" font-weight="700" fill="#f97316">A</text>
+      <text x="266" y="126" font-size="11" font-weight="700" fill="#38bdf8">B</text>
+      <text x="266" y="194" font-size="11" font-weight="700" fill="#cbd5e1">GND</text>
+      <text x="415" y="92" text-anchor="end" font-size="10.5" font-weight="700" fill="#a78bfa">VCC</text>
+      <text x="415" y="120" text-anchor="end" font-size="10.5" font-weight="700" fill="#22c55e">RO</text>
+      <text x="415" y="148" text-anchor="end" font-size="10.5" font-weight="700" fill="#facc15">DI</text>
+      <text x="415" y="176" text-anchor="end" font-size="10" font-weight="700" fill="#f472b6">DE+~RE</text>
+      <rect x="498" y="18" width="176" height="205" rx="8" fill="#172033" stroke="#38bdf8" stroke-width="1.6"/>
+      <text x="586" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#7dd3fc">ESP32-S3</text>
+      <text x="586" y="55" text-anchor="middle" font-size="10" fill="#94a3b8">USB-C / 5V Ext Pwr</text>
+      <text x="510" y="92" font-size="11" font-weight="700" fill="#a78bfa">3V3</text>
+      <text x="510" y="120" font-size="11" font-weight="700" fill="#22c55e">GPIO18 RX</text>
+      <text x="510" y="148" font-size="11" font-weight="700" fill="#facc15">GPIO17 TX</text>
+      <text x="510" y="176" font-size="11" font-weight="700" fill="#f472b6">GPIO16 DE</text>
+      <text x="510" y="204" font-size="11" font-weight="700" fill="#cbd5e1">GND</text>
+      <line x1="181" y1="88" x2="255" y2="88" stroke="#f97316" stroke-width="3"/>
+      <line x1="181" y1="122" x2="255" y2="122" stroke="#38bdf8" stroke-width="3"/>
+      <line x1="181" y1="190" x2="255" y2="190" stroke="#cbd5e1" stroke-width="3"/>
+      <line x1="425" y1="88" x2="498" y2="88" stroke="#a78bfa" stroke-width="2.8"/>
+      <line x1="425" y1="116" x2="498" y2="116" stroke="#22c55e" stroke-width="2.8"/>
+      <line x1="425" y1="144" x2="498" y2="144" stroke="#facc15" stroke-width="2.8"/>
+      <line x1="425" y1="172" x2="498" y2="172" stroke="#f472b6" stroke-width="2.8"/>
+      <path d="M 340 213 L 340 232 L 468 232 L 468 200 L 498 200" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>
+      <text x="218" y="156" text-anchor="middle" font-size="8.5" fill="#fca5a5">200mA max</text>
+    </svg>`
+  },
+  v2: {
+    warn: '<b>Direct 3.3V UART2 (No transceiver needed!).</b> Keep <b>TX → RX</b> and <b>RX → TX</b> crossed. Leave <code>J11 Pin 1 (+3V3)</code> disconnected if powering ESP32-S3 from USB-C or an external 5V/1A buck (recommended for Wi-Fi TX peaks).',
+    cmd: '<b>①</b> Battery → <b>②</b> CH1/CH2 Loads → <b>③</b> Solar PV (24–60V max).<br>Flash: <code>pio run -d esp32s3_dashboard -e esp32s3_v2_j11 -t upload</code><br>Wi-Fi AP: <b>SolarPMB-v2</b> · Pass: <code>solarpmb25</code> · URL: <code>http://192.168.4.1</code>',
+    rows: [
+      ['#a78bfa','J11 Pin 1 (+3V3)','NC (use USB/5V buck)','Low-current ref'],
+      ['#cbd5e1','J11 Pin 2 (GND)','ESP32-S3 GND','Required'],
+      ['#22c55e','J11 Pin 3 (UART2_TX)','ESP32-S3 GPIO18 (RX)','115200 8N1'],
+      ['#facc15','J11 Pin 4 (UART2_RX)','ESP32-S3 GPIO17 (TX)','115200 8N1'],
+      ['#64748b','J11 Pin 5–8','I2C1 / WAKE / RST','Optional'],
+    ],
+    svg: `<svg viewBox="0 0 680 220">
+      <rect x="26" y="16" width="235" height="190" rx="8" fill="#172033" stroke="#38bdf8" stroke-width="1.6"/>
+      <text x="143" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#7dd3fc">STM32 v2.0 (J11)</text>
+      <text x="249" y="68" text-anchor="end" font-size="11" font-weight="700" fill="#a78bfa">1 +3V3 (NC*)</text>
+      <text x="249" y="96" text-anchor="end" font-size="11" font-weight="700" fill="#cbd5e1">2 GND</text>
+      <text x="249" y="124" text-anchor="end" font-size="11" font-weight="700" fill="#22c55e">3 UART2_TX</text>
+      <text x="249" y="152" text-anchor="end" font-size="11" font-weight="700" fill="#facc15">4 UART2_RX</text>
+      <text x="249" y="180" text-anchor="end" font-size="10" fill="#64748b">5–8 SCL/SDA/WAKE/RST</text>
+      <rect x="418" y="16" width="235" height="190" rx="8" fill="#172033" stroke="#38bdf8" stroke-width="1.6"/>
+      <text x="535" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#7dd3fc">ESP32-S3 DevKitC-1</text>
+      <text x="430" y="96" font-size="11" font-weight="700" fill="#cbd5e1">GND</text>
+      <text x="430" y="124" font-size="11" font-weight="700" fill="#22c55e">GPIO18 (RX)</text>
+      <text x="430" y="152" font-size="11" font-weight="700" fill="#facc15">GPIO17 (TX)</text>
+      <text x="430" y="180" font-size="10" fill="#64748b">Optional GPIOs</text>
+      <line x1="261" y1="64" x2="345" y2="64" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="261" y1="92" x2="418" y2="92" stroke="#cbd5e1" stroke-width="3"/>
+      <line x1="261" y1="120" x2="418" y2="120" stroke="#22c55e" stroke-width="3"/>
+      <line x1="261" y1="148" x2="418" y2="148" stroke="#facc15" stroke-width="3"/>
+      <line x1="261" y1="176" x2="418" y2="176" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <text x="339" y="114" text-anchor="middle" font-size="9.5" fill="#86efac">TX → RX</text>
+      <text x="339" y="142" text-anchor="middle" font-size="9.5" fill="#fde047">RX ← TX</text>
+    </svg>`
+  },
+  v1: {
+    warn: '<b>Direct 3.3V UART1 (No transceiver needed!).</b> Power ESP32-S3 from USB-C or external 5V/1A buck sharing <code>GND</code> (onboard 3.3V LDO is 500 mA max). Also keep <code>J5 Pin 2 → GPIO18</code> and <code>J5 Pin 3 ← GPIO17</code>.',
+    cmd: '<b>①</b> Battery → <b>②</b> Load → <b>③</b> Solar PV (24–60V max).<br>Flash: <code>pio run -d esp32s3_dashboard -e esp32s3_v1_uart -t upload</code><br>Wi-Fi AP: <b>SolarPMB-v1</b> · Pass: <code>solarpmb25</code> · URL: <code>http://192.168.4.1</code>',
+    rows: [
+      ['#a78bfa','J5 Pin 1 (+3V3)','NC (use USB/5V buck)','Add 470µF if used'],
+      ['#cbd5e1','J5 Pin 4 (GND)','ESP32-S3 GND','Required'],
+      ['#22c55e','J5 Pin 2 (UART1_TX / PA9)','ESP32-S3 GPIO18 (RX)','115200 8N1'],
+      ['#facc15','J5 Pin 3 (UART1_RX / PA10)','ESP32-S3 GPIO17 (TX)','115200 8N1'],
+    ],
+    svg: `<svg viewBox="0 0 680 195">
+      <rect x="26" y="16" width="235" height="162" rx="8" fill="#172033" stroke="#22c55e" stroke-width="1.6"/>
+      <text x="143" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#86efac">STM32 v1.0 (J5)</text>
+      <text x="249" y="70" text-anchor="end" font-size="11" font-weight="700" fill="#a78bfa">1 +3V3 (NC*)</text>
+      <text x="249" y="100" text-anchor="end" font-size="11" font-weight="700" fill="#22c55e">2 UART1_TX</text>
+      <text x="249" y="130" text-anchor="end" font-size="11" font-weight="700" fill="#facc15">3 UART1_RX</text>
+      <text x="249" y="160" text-anchor="end" font-size="11" font-weight="700" fill="#cbd5e1">4 GND</text>
+      <rect x="418" y="16" width="235" height="162" rx="8" fill="#172033" stroke="#38bdf8" stroke-width="1.6"/>
+      <text x="535" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#7dd3fc">ESP32-S3 DevKitC-1</text>
+      <text x="430" y="100" font-size="11" font-weight="700" fill="#22c55e">GPIO18 (RX)</text>
+      <text x="430" y="130" font-size="11" font-weight="700" fill="#facc15">GPIO17 (TX)</text>
+      <text x="430" y="160" font-size="11" font-weight="700" fill="#cbd5e1">GND</text>
+      <line x1="261" y1="66" x2="345" y2="66" stroke="#a78bfa" stroke-width="2" stroke-dasharray="5,4"/>
+      <line x1="261" y1="96" x2="418" y2="96" stroke="#22c55e" stroke-width="3"/>
+      <line x1="261" y1="126" x2="418" y2="126" stroke="#facc15" stroke-width="3"/>
+      <line x1="261" y1="156" x2="418" y2="156" stroke="#cbd5e1" stroke-width="3"/>
+      <text x="339" y="90" text-anchor="middle" font-size="9.5" fill="#86efac">TX → RX</text>
+      <text x="339" y="120" text-anchor="middle" font-size="9.5" fill="#fde047">RX ← TX</text>
+    </svg>`
+  }
+};
+function show(k){
+  ['v1','v2','v3'].forEach(id=>document.getElementById('t'+id[1]).classList.toggle('sel', id===k));
+  const d = DATA[k];
+  document.getElementById('diag').innerHTML = d.svg;
+  document.getElementById('warnBox').innerHTML = d.warn;
+  document.getElementById('cmdBox').innerHTML = d.cmd;
+  document.getElementById('tbl').innerHTML = '<thead><tr><th>STM32 Pin</th><th>ESP32-S3 / Module</th><th>Note</th></tr></thead><tbody>' +
+    d.rows.map(r=>`<tr><td><span class="dot" style="background:${r[0]}"></span>${r[1]}</td><td><b>${r[2]}</b></td><td style="color:#94a3b8">${r[3]}</td></tr>`).join('') + '</tbody>';
+}
+show('v3');
+</script>
+</body>
+</html>
