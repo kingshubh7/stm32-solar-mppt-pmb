@@ -1,0 +1,12 @@
+STM32G0B1 8S LiFePO4 Solar MPPT PMB v1.0 - PCB Fabrication Spec
+================================================================
+Board Dimensions : 116.0 mm x 88.0 mm (3.0 mm rounded corners)
+Layers           : 4-Layer FR-4 (1.6 mm nominal thickness)
+Copper Weight    : Outer 2 oz (70 um) F.Cu / B.Cu | Inner 1 oz (35 um) In1.Cu / In2.Cu
+Dielectric       : Prepreg 0.21 mm | Core 1.00 mm | Prepreg 0.21 mm (Er ~4.5)
+Surface Finish   : ENIG (recommended for VQFN-36, DGX-19 & 2 oz flatness)
+Solder Mask      : Green (both sides), vias tented
+Silkscreen       : White (both sides)
+Min Track/Space  : 0.20 mm / 0.20 mm (0.50 mm clearance on HV Power nets)
+Min Drill        : 0.30 mm via drill / 0.55 mm via pad
+Edge Clearance   : >= 0.50 mm copper-to-edge

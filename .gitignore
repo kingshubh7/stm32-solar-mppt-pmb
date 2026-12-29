@@ -1,0 +1,25 @@
+# Build & host test outputs
+build/
+build_test_*
+*.o
+*.elf
+*.bin
+*.hex
+*.map
+.pio/
+__pycache__/
+*.pyc
+
+# Android signing keys & release binaries (attached to GitHub Releases instead)
+*.jks
+*.keystore
+*.idsig
+*.apk
+android_app/assets/
+
+# OS / Editor
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/

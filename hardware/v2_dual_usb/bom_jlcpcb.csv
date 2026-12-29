@@ -1,0 +1,97 @@
+Comment,Designator,Footprint,MPN,Manufacturer,Qty,DNP,Notes
+100nF_100V,"C1,C2,C11,C12",C_0603,CL10B104KC8NNNC,Samsung,4,,PV HF decoupling cap (100V)
+4.7uF_25V,C10,C_0805,CL21A475KAQNNNE,Yageo/Samsung,1,,DRV_SUP 10V bypass
+47nF_25V,"C13,C26,C_RSS",C_0603,CL10B473KA8NNNC,Yageo/Samsung,3,,Fault blanking timer C
+100nF_16V,"C15,C21,C23,C24,C25,C28",C_0603,CL10B104KB8NNNC,Yageo/Samsung,6,,INA228 bypass
+2.2uF_100V,C16,C_1210,CL32B225KCJSNNE,Samsung,1,,VIN_OR HF ceramic
+2.2nF_50V,"C17,C19",C_0603,CL10B222KB8NNNC,Yageo/Samsung,2,,LM5164 #1 BST cap
+22uF_10V,C18,C_0805,CL21A226MPQNNNE,Yageo/Samsung,1,,3.3V output bulk
+10uF_25V,C20,C_0805,CL21A106KAYNNNE,Yageo/Samsung,1,,10V output bulk
+4.7uF_10V,C22,C_0603,CL10A475KP8NNNC,Various,1,,MCU VDD bulk
+1uF_16V,"C29,C30",C_0603,CL10A105KA8NNNC,Yageo/Samsung,2,,TLV75533 input cap
+10uF_100V,"C3,C4",C_1210,C3225X7S2A106K,TDK,2,,100V buck input ceramic decoupling
+10uF_63V,"C5,C6",C_1210,CL32B106KBJNNNE,Samsung,2,,Boost output ceramic decoupling
+100nF_25V,"C7,C8,C14,C27,C_RBST",C_0603,CL10B104KA8NNNC,Yageo/Samsung,5,,Buck bootstrap cap
+4.7uF_16V,C9,C_0805,CL21B475KOFNNNE,Yageo/Samsung,1,,REGN 5V LDO bypass
+220uF_100V,C_E1,CP_Radial_D10.0mm_P5.0mm,EEU-FC2A221_EQ,Panasonic,1,,100V Solar VAC bulk low-ESR electrolytic
+220uF_63V,C_E2,CP_Radial_D10.0mm_P5.0mm,EEU-FC1J221,Panasonic,1,,Battery VBAT bulk low-ESR electrolytic
+4.7nF_25V,C_RCMP,C_0603,CL10B472KA8NNNC,Yageo/Samsung,1,,LM5145 Type-II comp C
+22uF_50V,"C_RO1,C_RO2",C_1210,CL32B226KOJNNNE,Samsung,2,,24.8V regulated output cap
+2.2uF_16V,C_RVCC,C_0603,CL10A225KO8NNNC,Yageo/Samsung,1,,7.5V VCC bypass
+SMDJ60A,D1,D_SMC_DO-214AB,SMDJ60A,Littelfuse,1,,"60V PV 3kW TVS (Vbr 66.7-73.7V, Vc 96.8V @31A; add ext clamp for lightning sites)"
+SMCJ33A,D2,D_SMC_DO-214AB,SMCJ33A,Littelfuse,1,,"Battery TVS: Vrwm=33V, Vbr=36.7-40.6V, Vc=53.3V"
+SS510,"D_FW,D_FW2",D_SMC_DO-214AB,SS510,SMC/Vishay,2,,"Inductive load turn-off freewheel Schottky (100V, 5A)"
+SS310,"D_OR1,D_OR2",D_SMC_DO-214AB,SS310,Vishay,2,,Diode-OR from Solar VAC
+SS14,D_USB,D_SMA_DO-214AC,SS14,Vishay,1,,Back-feed blocking Schottky (USB 3.3V OR)
+15A_58VDC,F1,FuseHolder_MiniBlade_15A,0297015.WXNV,Littelfuse,1,,Solar input 15A 58VDC mini blade fuse
+20A_58VDC,F2,FuseHolder_MiniBlade_20A,0297020.WXNV,Littelfuse,1,,Battery port 20A 58VDC mini blade fuse
+600R_100M,FB1,L_0603,BLM18PG601SN1D,Various,1,,VDDA/VREF+ ferrite
+XT60PW-M_PV,J1,Amass_XT60PW-M_1x02_P7.20mm_Horiz,XT60PW-M,Amass,1,,"Solar PV Input (24-60V Voc cold max, 10A)"
+USB-C_16P,J10,USB_C_Receptacle_16P,TYPE-C-31-M-12,Korean Hroparts,1,,USB-C debug/telemetry/5V backup power
+ESP32S3_8P,J11,PinHeader_1x08_P2.54mm,HDR-1X8,Generic,1,,ESP32-S3 Wi-Fi/BLE cloud telemetry & OTA bridge header
+XT60PW-M_BAT,J2,Amass_XT60PW-M_1x02_P7.20mm_Horiz,XT60PW-M,Amass,1,,"8S LiFePO4 Battery Port (25.6V nom, 28.8V CV, w/ cell BMS)"
+XT60PW-F_LOAD,J3,Amass_XT60PW-F_1x02_P7.20mm_Horiz,XT60PW-F,Amass,1,,"Switched Battery-Bus Load Output (20-29.2V, 10A max)"
+SWD_5P,J4,PinHeader_1x05_P2.54mm,HDR-1X5,Generic,1,,SWD debug header
+UART1_4P,J5,PinHeader_1x04_P2.54mm,HDR-1X4,Generic,1,,USART1 telemetry / CLI header
+CAN_3P,J6,PinHeader_1x03_P2.54mm,HDR-1X3,Generic,1,,FDCAN1 header (smart LiFePO4 BMS)
+I2C_OLED_4P,J7,PinHeader_1x04_P2.54mm,HDR-1X4,Generic,1,,I2C1 OLED / sensor expansion header
+NTC_BAT_2P,J8,PinHeader_1x02_P2.54mm,HDR-1X2,Generic,1,,External 10k NTC probe strapped to 8S LiFePO4 pack
+XT60PW-F_CH2,J9,Amass_XT60PW-F_1x02_P7.20mm_Horiz,XT60PW-F,Amass,1,,"Load CH2 output (sheddable aux, 20-29.2V, 10A max)"
+10uH_22A,L1,L_17x17mm_MetalAlloy,SRP1770TA-100M_EQ,Bourns/Vishay,1,,"Main buck-boost inductor (10uH, Isat>=22A, Irms>=18A, DCR<=10mOhm; verify exact MPN)"
+22uH_1.8A,"L2,L3",L_6x6mm_Shielded,SRR0604-220ML_EQ,Bourns,2,,3.3V buck shielded inductor
+GREEN,LED1,LED_0603,KT-0603G,Various,1,,CHG/PV charging status LED
+BLUE,LED2,LED_0603,KT-0603B,Various,1,,BAT/OK status LED
+AMBER,LED3,LED_0603,KT-0603Y,Various,1,,LOAD status LED
+CYAN,LED4,LED_0603,KT-0603C,Yageo/Samsung,1,,CH2 Load status LED
+YELLOW,LED5,LED_0603,KT-0603Y,Yageo/Samsung,1,,ALERT status LED (PB5: derate/shed/warn)
+ORANGE,LED6,LED_0603,KT-0603O,Yageo/Samsung,1,,ALARM status LED (PB8: LVD/temp/OV warn)
+RED,LED7,LED_0603,KT-0603R,Yageo/Samsung,1,,FAULT status LED (PB9: SCP/OCP/thermal/I2C)
+10uH_15A,L_OUT,L_10x10mm_Shielded,SRP1038C-100M_EQ,Bourns,1,,24.8V/10A output buck inductor (Isat>=15A)
+CSD19532Q5B,"Q1,Q2,Q3,Q4,Q5,Q6,Q8",TDSON-8-1_SuperSO8_5x6,CSD19532Q5B,TI,7,,"100V ideal diode N-FET (4.9mOhm max @10V, 24-60V PV reverse/night block)"
+CSD19532Q5B_DNP,"Q6B,Q8B",TDSON-8-1_SuperSO8_5x6,CSD19532Q5B,TI,2,DNP,Optional parallel load N-FET (DNP) for >10A enclosed thermal headroom
+2N7002,"Q7,Q9",SOT-23-3,2N7002,Onsemi,2,,MCU open-drain pull-down to force load switch OFF
+CSD19532Q5B,"Q_R1,Q_R2",SON5x6_VSONP8,CSD19532Q5B,TI,2,,24.8V reg high-side 100V N-FET (4.9mOhm)
+2mOhm_3W,"R1,R2,R19,R53",R_2512_Shunt,WSLP25122L000FEA,Vishay,4,,"Input current sense shunt (2mOhm, 3W, 1%)"
+19.1k_1%,R10,R_0603,RC0603FR-0719K1L,Yageo/Samsung,1,,ACOV bottom (59.87V OV)
+10R,"R11,R12,R13,R14,R28,R29,R63,R64",R_0603,RC0603FR-0710RL,Yageo/Samsung,8,,ACP Kelvin filter R
+5.23k_1%,R15,R_0603,RC0603FR-075K23L,Yageo/Samsung,1,,JEITA TS upper R (10k NTC)
+30.1k_1%,R16,R_0603,RC0603FR-0730K1L,Yageo/Samsung,1,,JEITA TS lower R
+10k,"R17,R18,R30,R31,R49,R65,R65B",R_0603,RC0603FR-0710KL,Yageo/Samsung,7,,CE default disabled (pull-up)
+931k_1%,"R20,R54",R_0603,RC0603FR-07931KL,Yageo/Samsung,2,,UVLO top (~19.8V hw floor)
+23.2k_1%,"R21,R55",R_0603,RC0603FR-0723K2L,Yageo/Samsung,2,,UVLO-OV mid
+35.7k_1%,"R22,R56",R_0603,RC0603FR-0735K7L,Yageo/Samsung,2,,OV bottom (~32.7V OV)
+100R_1%,"R23,R23B,R57,R58",R_0603,RC0603FR-07100RL,Yageo/Samsung,4,,TPS RSET+ Kelvin R (verify rev)
+1k,"R25,R50,R51,R52,R60,R68,R69,R70,R71",R_0603,RC0603FR-071KL,Yageo/Samsung,9,,ADC series protection R
+20k_1%,"R27,R62",R_0603,RC0603FR-0720KL,Yageo/Samsung,2,,SCP R (verify ~28A)
+110k_1%,R3,R_0603,RC0603FR-07110KL,Yageo/Samsung,1,,FSW_SYNC (~300kHz; verify rev table)
+174k_1%,R32,R_0603,RC0603FR-07174KL,Yageo/Samsung,1,,3.3V FB top (3.29V)
+100k_1%,"R33,R36,R38,R43",R_0603,RC0603FR-07100KL,Yageo/Samsung,4,,3.3V FB bot
+27.4k_1%,R34,R_0603,RC0603FR-0727K4L,Yageo/Samsung,1,,3.3V ~300kHz RON
+732k_1%,R37,R_0603,RC0603FR-07732KL,Yageo/Samsung,1,,10V FB top (9.98V)
+82.5k_1%,R39,R_0603,RC0603FR-0782K5L,Yageo/Samsung,1,,10V ~303kHz RON
+4.99k_1%,R4,R_0603,RC0603FR-074K99L,Yageo/Samsung,1,,ICHG hw limit 10.0A (50/4.99k)
+100k,"R40,R_REN",R_0603,RC0603FR-07100KL,Yageo/Samsung,2,,DRV_EN default OFF pull-down
+4.7k,"R41,R42",R_0603,RC0603FR-074K7L,Various,2,,I2C1 SCL pull-up
+150k_1%,R45,R_0603,RC0603FR-07150KL,Various,1,,VPV ADC divider top
+120R_1%,R48,R_0603,RC0603FR-07120RL,Various,1,,CAN 120R termination (DNP opt)
+3.32k_1%,R5,R_0603,RC0603FR-073K32L,Yageo/Samsung,1,,ILIM_HIZ hw limit 15.0A (50/3.32k)
+180k_1%,R6,R_0603,RC0603FR-07180KL,Yageo/Samsung,1,,FB top: 29.18V hw ceiling
+5.1k_1%,"R66,R67",R_0603,RC0603FR-075K1L,Yageo/Samsung,2,,USB-C CC1 5V sink Rd
+10k_1%,"R7,R24,R26,R44,R46,R47,R59,R61,R_RFB2,R_RILIM,R_RCMP",R_0603,RC0603FR-0710KL,Yageo/Samsung,11,,FB bottom (Vref=1.536V)
+909k_1%,"R8,R35",R_0603,RC0603FR-07909KL,Yageo/Samsung,2,,ACUV top (23.83V UV)
+24.9k_1%,R9,R_0603,RC0603FR-0724K9L,Yageo/Samsung,1,,ACUV-ACOV mid
+2.2R,"RG1,RG2,RG3,RG4",R_0603,RC0603FR-072R2L,Yageo,4,,Buck HS gate resistor
+300k_1%,R_RFB1,R_0603,RC0603FR-07300KL,Yageo/Samsung,1,,FB top: 0.8*(1+300k/10k)=24.80V (<=26V)
+33.2k_1%,R_RT,R_0603,RC0603FR-0733K2L,Yageo/Samsung,1,,300kHz switching clock
+10k_NTC,TH2,R_0603,NCP18XH103F03RB,Various,1,,PCB thermal derate NTC
+BQ25756RRVR,U1,VQFN-36_5x6mm_P0.5mm_RRV,BQ25756RRVR,TI,1,,"4-switch sync buck-boost solar MPPT charge controller (4.2-70V, I2C 0x6B)"
+USBLC6-2SC6,U11,SOT-23-6,USBLC6-2SC6,ST,1,,USB 2.0 FS ESD protection array
+TLV75533PDBVR,U12,SOT-23-5,TLV75533PDBVR,TI,1,,500mA 3.3V LDO for USB-only MCU flashing
+LM5145RGYR,U14,VQFN-20_3.5x4.5mm_P0.5mm,LM5145RGYR,TI,1,,75V sync buck reg -> 24.80V (<=26V max!) even during 28.8V 8S CV charge
+STM32G0B1CBT6,U2,LQFP-48_7x7mm_P0.5mm,STM32G0B1CBT6,ST,1,,"v2.0 Supervisor MCU (dual load, native USB-C FS, ESP32-S3 UART2, FDCAN; GP non-N!)"
+LM5050-1,U3,SOT-23-6_DDC,LM5050MK-1/NOPB,TI,1,,100V-transient ideal diode OR-ing controller (5-75V op)
+TPS48110-Q1,"U4,U9",VSSOP-19_DGX_P0.5mm,TPS48110-Q1,TI,2,,Smart high-side driver w/ IMON & 2-level OCP/SCP (pin 16 omitted for clearance)
+LM5164DDAR_3V3,U5,HSOIC-8-1EP_DDA_PowerPAD,LM5164DDAR,TI,1,,"Always-on 3.3V buck (6-100V, 1A, 10.5uA Iq)"
+LM5164DDAR_10V,U6,HSOIC-8-1EP_DDA_PowerPAD,LM5164DDAR,TI,1,,Switchable 10.0V DRV_SUP buck (MCU-gated to save standby draw)
+INA228AIDGSR,"U7,U10",VSSOP-10_DGS_P0.5mm,INA228AIDGSR,TI,2,,85V 20-bit I2C power/energy/Coulomb counter (addr 0x40)
+TCAN332GDR,U8,SOIC-8_P1.27mm,TCAN332GDR,TI,1,,"3.3V CAN FD transceiver (5 Mbps, SOIC-8) for smart BMS comms"

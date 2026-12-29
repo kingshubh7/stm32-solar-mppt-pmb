@@ -1,0 +1,84 @@
+{
+  "board": {
+    "3dviewports": [],
+    "design_settings": {
+      "defaults": {
+        "board_outline_line_width": 0.15,
+        "copper_line_width": 0.2,
+        "copper_text_size_h": 1.2,
+        "copper_text_size_v": 1.2
+      },
+      "rules": {
+        "min_clearance": 0.15,
+        "min_copper_edge_clearance": 0.5,
+        "min_track_width": 0.15,
+        "min_via_annular_width": 0.125,
+        "min_via_diameter": 0.5
+      }
+    }
+  },
+  "meta": {
+    "filename": "stm32_solar_pmb.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "name": "Default",
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "clearance": 0.5,
+        "name": "HV_Power_10A",
+        "track_width": 3.2,
+        "via_diameter": 0.9,
+        "via_drill": 0.45
+      },
+      {
+        "clearance": 0.5,
+        "name": "HV_Power_15A",
+        "track_width": 4.0,
+        "via_diameter": 1.0,
+        "via_drill": 0.5
+      },
+      {
+        "clearance": 0.25,
+        "name": "Kelvin_Sense",
+        "track_width": 0.2,
+        "via_diameter": 0.55,
+        "via_drill": 0.3
+      }
+    ],
+    "netclass_assignments": {
+      "PV_RAW": "HV_Power_15A",
+      "PV_FUSED": "HV_Power_15A",
+      "VAC_PRE": "HV_Power_15A",
+      "VAC_BUS": "HV_Power_15A",
+      "SW1": "HV_Power_15A",
+      "SW2": "HV_Power_15A",
+      "VBAT_PRE": "HV_Power_10A",
+      "VBAT_BUS": "HV_Power_10A",
+      "BAT_RAW": "HV_Power_10A",
+      "LOAD_SW_OUT": "HV_Power_10A",
+      "VLOAD_OUT": "HV_Power_10A",
+      "BQ_ACP": "Kelvin_Sense",
+      "BQ_ACN": "Kelvin_Sense",
+      "BQ_SRP": "Kelvin_Sense",
+      "BQ_SRN": "Kelvin_Sense",
+      "INA_INP": "Kelvin_Sense",
+      "INA_INM": "Kelvin_Sense"
+    }
+  },
+  "schematic": {
+    "drawing": {
+      "default_line_thickness": 6.0,
+      "default_text_size": 50.0
+    }
+  }
+}

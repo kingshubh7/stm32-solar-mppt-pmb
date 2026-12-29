@@ -1,0 +1,1421 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1188" width="1680" height="1188" font-family="ui-sans-serif,system-ui,-apple-system,Arial,sans-serif">
+<rect x="0" y="0" width="1680" height="1188" fill="#fcfcf9"/>
+<rect x="18" y="18" width="1644" height="1152" fill="none" stroke="#1e293b" stroke-width="2"/>
+<rect x="38" y="34" width="1604" height="48" rx="6" fill="#0f172a"/>
+<text x="54" y="56" font-size="16.5" font-weight="700" fill="#f8fafc">STM32G0B1 TRACER2606BP-CLASS 60V/10A MPPT CONTROLLER (v3.0 — 114×78 mm POTTED)</text>
+<text x="54" y="73" font-size="10" fill="#94a3b8">PV 60V Cold (SMDJ60A) → LM5050-1 → UCC27211 100V Sync Buck (TIM1 MPPT) → 12V/24V SLA &amp; 4S/8S LiFePO4 → TPS48110 10A Load | RS485 Modbus + 5V/200mA COM</text>
+<rect x="38" y="102" width="485" height="250" rx="6" fill="#fff" stroke="#b91c1c" stroke-width="1.4" stroke-dasharray="6,3"/>
+<rect x="46" y="93" width="355" height="18" rx="4" fill="#b91c1c"/>
+<text x="54" y="105.5" font-size="9.2" font-weight="700" fill="#fff">BLOCK A: 60V PV INPUT, SMDJ60A &amp; LM5050-1 IDEAL DIODE</text>
+<rect x="52" y="128" width="78" height="42" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/>
+<text x="91.0" y="124.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">J_NTC NTC_2P</text>
+<line x1="130" y1="142" x2="140" y2="142" stroke="#374151" stroke-width="1.1"/>
+<text x="127" y="144.6" text-anchor="end" font-size="6.8" fill="#0f172a">1</text>
+<text x="142" y="144.6" font-size="6.8" font-weight="600" fill="#374151">ADC_NTC_BAT</text>
+<line x1="130" y1="156" x2="140" y2="156" stroke="#334155" stroke-width="1.1"/>
+<text x="127" y="158.6" text-anchor="end" font-size="6.8" fill="#0f172a">2</text>
+<text x="142" y="158.6" font-size="6.8" font-weight="600" fill="#334155">GND</text>
+<rect x="52" y="182" width="78" height="42" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/>
+<text x="91.0" y="178.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">J_PV PV_IN_60V</text>
+<line x1="130" y1="196" x2="140" y2="196" stroke="#b91c1c" stroke-width="1.1"/>
+<text x="127" y="198.6" text-anchor="end" font-size="6.8" fill="#0f172a">1</text>
+<text x="142" y="198.6" font-size="6.8" font-weight="600" fill="#b91c1c">PV_RAW</text>
+<line x1="130" y1="210" x2="140" y2="210" stroke="#334155" stroke-width="1.1"/>
+<text x="127" y="212.6" text-anchor="end" font-size="6.8" fill="#0f172a">2</text>
+<text x="142" y="212.6" font-size="6.8" font-weight="600" fill="#334155">PGND</text>
+<rect x="182.0" y="232.0" width="100.0" height="56.0" rx="3" fill="#fffdf5" stroke="#1e293b" stroke-width="1.6"/>
+<text x="232.0" y="227.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">U3: LM5050-1</text>
+<text x="232.0" y="299.0" text-anchor="middle" font-size="8.2" fill="#475569">LM5050MK-1/NOPB (SOT-23-6_DDC)</text>
+<line x1="182.0" y1="246.0" x2="168.0" y2="246.0" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="179.0" y="243.5" text-anchor="end" font-size="7.2" fill="#64748b">1</text>
+<text x="186.0" y="249.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">VS</text>
+<text x="165.0" y="248.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#b91c1c">PV_FUSED</text>
+<line x1="182.0" y1="260.0" x2="168.0" y2="260.0" stroke="#334155" stroke-width="1.2"/>
+<text x="179.0" y="257.5" text-anchor="end" font-size="7.2" fill="#64748b">2</text>
+<text x="186.0" y="263.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">GND</text>
+<text x="165.0" y="262.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#334155">PGND</text>
+<line x1="182.0" y1="274.0" x2="168.0" y2="274.0" stroke="#334155" stroke-width="1.2"/>
+<text x="179.0" y="271.5" text-anchor="end" font-size="7.2" fill="#64748b">3</text>
+<text x="186.0" y="277.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">OFF</text>
+<text x="165.0" y="276.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#334155">PGND</text>
+<line x1="282.0" y1="246.0" x2="296.0" y2="246.0" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="285.0" y="243.5" text-anchor="start" font-size="7.2" fill="#64748b">4</text>
+<text x="278.0" y="249.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">IN</text>
+<text x="299.0" y="248.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#b91c1c">PV_FUSED</text>
+<line x1="282.0" y1="260.0" x2="296.0" y2="260.0" stroke="#374151" stroke-width="1.2"/>
+<text x="285.0" y="257.5" text-anchor="start" font-size="7.2" fill="#64748b">5</text>
+<text x="278.0" y="263.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">GATE</text>
+<text x="299.0" y="262.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">IDIODE_GATE</text>
+<line x1="282.0" y1="274.0" x2="296.0" y2="274.0" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="285.0" y="271.5" text-anchor="start" font-size="7.2" fill="#64748b">6</text>
+<text x="278.0" y="277.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">OUT</text>
+<text x="299.0" y="276.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#b91c1c">VAC_PRE</text>
+<circle cx="390.0" cy="238.0" r="14" fill="#f8fafc" stroke="#334155" stroke-width="1.2" />
+<line x1="385.0" y1="231.0" x2="385.0" y2="245.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="388.0" y1="231.0" x2="388.0" y2="245.0" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="3,2"/>
+<line x1="362.0" y1="242.0" x2="385.0" y2="242.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="388.0" y1="232.0" x2="412.0" y2="232.0" stroke="#b91c1c" stroke-width="1.4"/>
+<line x1="388.0" y1="244.0" x2="412.0" y2="244.0" stroke="#b91c1c" stroke-width="1.4"/>
+<text x="390.0" y="221.0" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">Q1 CSD19532Q5B</text>
+<text x="360.0" y="244.5" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">G:IDIODE_GATE</text>
+<text x="415.0" y="234.5" text-anchor="start" font-size="7.1" font-weight="600" fill="#b91c1c">D:VAC_PRE</text>
+<text x="415.0" y="246.5" text-anchor="start" font-size="7.1" font-weight="600" fill="#b91c1c">S:PV_FUSED</text>
+<line x1="342.0" y1="130.0" x2="362.0" y2="130.0" stroke="#b91c1c" stroke-width="1.2"/>
+<line x1="386.0" y1="130.0" x2="406.0" y2="130.0" stroke="#b91c1c" stroke-width="1.2"/>
+<rect x="362.0" y="125.0" width="24" height="10" fill="#fff7ed" stroke="#0f172a" stroke-width="1.3"/>
+<path d="M 362.0 130.0 Q 368.0 125.0 374.0 130.0 Q 380.0 135.0 386.0 130.0" fill="none" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="374.0" y="121.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">F1 15A_72VDC</text>
+<text x="340.0" y="132.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#b91c1c">PV_RAW</text>
+<text x="408.0" y="132.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#b91c1c">PV_FUSED</text>
+<line x1="342.0" y1="152.0" x2="362.0" y2="152.0" stroke="#b91c1c" stroke-width="1.2"/>
+<line x1="386.0" y1="152.0" x2="406.0" y2="152.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="380.0,145.5 380.0,158.5 368.0,152.0" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="368.0" y1="145.5" x2="368.0" y2="158.5" stroke="#0f172a" stroke-width="1.8"/>
+<text x="374.0" y="143.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">D1 SMDJ60A</text>
+<text x="340.0" y="154.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#b91c1c">PV_FUSED</text>
+<text x="408.0" y="154.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">PGND</text>
+<line x1="342.0" y1="174.0" x2="362.0" y2="174.0" stroke="#b91c1c" stroke-width="1.2"/>
+<line x1="386.0" y1="174.0" x2="406.0" y2="174.0" stroke="#b91c1c" stroke-width="1.2"/>
+<rect x="362.0" y="169.8" width="24" height="8.4" fill="#fee2e2" stroke="#0f172a" stroke-width="1.3"/>
+<text x="374.0" y="165.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R1 2mOhm_3W</text>
+<text x="340.0" y="176.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#b91c1c">VAC_PRE</text>
+<text x="408.0" y="176.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#b91c1c">VAC_BUS</text>
+<line x1="342.0" y1="196.0" x2="362.0" y2="196.0" stroke="#b91c1c" stroke-width="1.2"/>
+<line x1="386.0" y1="196.0" x2="406.0" y2="196.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="371.0" y1="189.0" x2="371.0" y2="203.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="377.0" y1="189.0" x2="377.0" y2="203.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="362.0" y1="196.0" x2="371.0" y2="196.0" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="377.0" y1="196.0" x2="386.0" y2="196.0" stroke="#0f172a" stroke-width="1.2"/>
+<text x="374.0" y="187.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C1 100nF_100V</text>
+<text x="340.0" y="198.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#b91c1c">PV_FUSED</text>
+<text x="408.0" y="198.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">PGND</text>
+<rect x="38" y="370" width="485" height="200" rx="6" fill="#fff" stroke="#c2410c" stroke-width="1.4" stroke-dasharray="6,3"/>
+<rect x="46" y="361" width="304" height="18" rx="4" fill="#c2410c"/>
+<text x="54" y="373.5" font-size="9.2" font-weight="700" fill="#fff">BLOCK C: 12V/24V BATTERY PORT + INA228 (0x41)</text>
+<rect x="52" y="400" width="78" height="42" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/>
+<text x="91.0" y="396.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">J_BAT BATT_25V6_8S</text>
+<line x1="130" y1="414" x2="140" y2="414" stroke="#c2410c" stroke-width="1.1"/>
+<text x="127" y="416.6" text-anchor="end" font-size="6.8" fill="#0f172a">1</text>
+<text x="142" y="416.6" font-size="6.8" font-weight="600" fill="#c2410c">BAT_RAW</text>
+<line x1="130" y1="428" x2="140" y2="428" stroke="#334155" stroke-width="1.1"/>
+<text x="127" y="430.6" text-anchor="end" font-size="6.8" fill="#0f172a">2</text>
+<text x="142" y="430.6" font-size="6.8" font-weight="600" fill="#334155">PGND</text>
+<rect x="182.0" y="456.0" width="104.0" height="78.0" rx="3" fill="#fffdf5" stroke="#1e293b" stroke-width="1.6"/>
+<text x="234.0" y="451.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">U9: INA228_BAT_0x41</text>
+<text x="234.0" y="545.0" text-anchor="middle" font-size="8.2" fill="#475569">INA228AIDGSR (VSSOP-10_DGS_P0.5mm)</text>
+<line x1="182.0" y1="469.0" x2="168.0" y2="469.0" stroke="#334155" stroke-width="1.2"/>
+<text x="179.0" y="466.5" text-anchor="end" font-size="7.2" fill="#64748b">1</text>
+<text x="186.0" y="472.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">A1</text>
+<text x="165.0" y="471.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="182.0" y1="482.0" x2="168.0" y2="482.0" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="179.0" y="479.5" text-anchor="end" font-size="7.2" fill="#64748b">2</text>
+<text x="186.0" y="485.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">A0</text>
+<text x="165.0" y="484.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#1d4ed8">+3V3</text>
+<line x1="182.0" y1="495.0" x2="168.0" y2="495.0" stroke="#374151" stroke-width="1.2"/>
+<text x="179.0" y="492.5" text-anchor="end" font-size="7.2" fill="#64748b">3</text>
+<text x="186.0" y="498.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">ALERT</text>
+<text x="165.0" y="497.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">INA2_ALERT</text>
+<line x1="182.0" y1="508.0" x2="168.0" y2="508.0" stroke="#0f766e" stroke-width="1.2"/>
+<text x="179.0" y="505.5" text-anchor="end" font-size="7.2" fill="#64748b">4</text>
+<text x="186.0" y="511.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">SDA</text>
+<text x="165.0" y="510.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#0f766e">I2C1_SDA</text>
+<line x1="182.0" y1="521.0" x2="168.0" y2="521.0" stroke="#0f766e" stroke-width="1.2"/>
+<text x="179.0" y="518.5" text-anchor="end" font-size="7.2" fill="#64748b">5</text>
+<text x="186.0" y="524.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">SCL</text>
+<text x="165.0" y="523.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#0f766e">I2C1_SCL</text>
+<line x1="286.0" y1="469.0" x2="300.0" y2="469.0" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="289.0" y="466.5" text-anchor="start" font-size="7.2" fill="#64748b">6</text>
+<text x="282.0" y="472.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">VS</text>
+<text x="303.0" y="471.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#1d4ed8">+3V3</text>
+<line x1="286.0" y1="482.0" x2="300.0" y2="482.0" stroke="#334155" stroke-width="1.2"/>
+<text x="289.0" y="479.5" text-anchor="start" font-size="7.2" fill="#64748b">7</text>
+<text x="282.0" y="485.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">GND</text>
+<text x="303.0" y="484.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="286.0" y1="495.0" x2="300.0" y2="495.0" stroke="#c2410c" stroke-width="1.2"/>
+<text x="289.0" y="492.5" text-anchor="start" font-size="7.2" fill="#64748b">8</text>
+<text x="282.0" y="498.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">VBUS</text>
+<text x="303.0" y="497.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#c2410c">VBAT_BUS</text>
+<line x1="286.0" y1="508.0" x2="300.0" y2="508.0" stroke="#374151" stroke-width="1.2"/>
+<text x="289.0" y="505.5" text-anchor="start" font-size="7.2" fill="#64748b">9</text>
+<text x="282.0" y="511.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">IN-</text>
+<text x="303.0" y="510.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">INA2_INM</text>
+<line x1="286.0" y1="521.0" x2="300.0" y2="521.0" stroke="#374151" stroke-width="1.2"/>
+<text x="289.0" y="518.5" text-anchor="start" font-size="7.2" fill="#64748b">10</text>
+<text x="282.0" y="524.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">IN+</text>
+<text x="303.0" y="523.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">INA2_INP</text>
+<line x1="342.0" y1="402.0" x2="362.0" y2="402.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="386.0" y1="402.0" x2="406.0" y2="402.0" stroke="#c2410c" stroke-width="1.2"/>
+<rect x="362.0" y="397.0" width="24" height="10" fill="#fff7ed" stroke="#0f172a" stroke-width="1.3"/>
+<path d="M 362.0 402.0 Q 368.0 397.0 374.0 402.0 Q 380.0 407.0 386.0 402.0" fill="none" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="374.0" y="393.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">F2 20A_58VDC</text>
+<text x="340.0" y="404.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">BAT_RAW</text>
+<text x="408.0" y="404.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#c2410c">VBAT_BUS</text>
+<line x1="342.0" y1="436.0" x2="362.0" y2="436.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="386.0" y1="436.0" x2="406.0" y2="436.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="380.0,429.5 380.0,442.5 368.0,436.0" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="368.0" y1="429.5" x2="368.0" y2="442.5" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M 365.0 427.5 L 368.0 429.5 M 368.0 442.5 L 371.0 444.5" stroke="#0f172a" stroke-width="1.3"/>
+<text x="374.0" y="427.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">D2 SMCJ33A</text>
+<text x="340.0" y="438.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">VBAT_BUS</text>
+<text x="408.0" y="438.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">PGND</text>
+<line x1="342.0" y1="470.0" x2="362.0" y2="470.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="386.0" y1="470.0" x2="406.0" y2="470.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="371.0" y1="462.0" x2="371.0" y2="478.0" stroke="#0f172a" stroke-width="2.0"/>
+<path d="M 379.0 462.0 Q 375.0 470.0 379.0 478.0" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+<text x="366.0" y="463.0" font-size="8" font-weight="700" fill="#dc2626">+</text>
+<text x="374.0" y="461.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C_E2 220uF_63V</text>
+<text x="340.0" y="472.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">VBAT_BUS</text>
+<text x="408.0" y="472.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">PGND</text>
+<rect x="38" y="590" width="485" height="450" rx="6" fill="#fff" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="6,3"/>
+<rect x="46" y="581" width="298" height="18" rx="4" fill="#0369a1"/>
+<text x="54" y="593.5" font-size="9.2" font-weight="700" fill="#fff">BLOCK D: SMART 10A LOAD SWITCH (TPS48110-Q1)</text>
+<rect x="52" y="620" width="78" height="42" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/>
+<text x="91.0" y="616.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">J_LOAD LOAD_24V8_10A</text>
+<line x1="130" y1="634" x2="140" y2="634" stroke="#c2410c" stroke-width="1.1"/>
+<text x="127" y="636.6" text-anchor="end" font-size="6.8" fill="#0f172a">1</text>
+<text x="142" y="636.6" font-size="6.8" font-weight="600" fill="#c2410c">VLOAD_OUT</text>
+<line x1="130" y1="648" x2="140" y2="648" stroke="#334155" stroke-width="1.1"/>
+<text x="127" y="650.6" text-anchor="end" font-size="6.8" fill="#0f172a">2</text>
+<text x="142" y="650.6" font-size="6.8" font-weight="600" fill="#334155">PGND</text>
+<circle cx="368.0" cy="636.0" r="14" fill="#f8fafc" stroke="#334155" stroke-width="1.2" />
+<line x1="363.0" y1="629.0" x2="363.0" y2="643.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="366.0" y1="629.0" x2="366.0" y2="643.0" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="3,2"/>
+<line x1="340.0" y1="640.0" x2="363.0" y2="640.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="366.0" y1="630.0" x2="390.0" y2="630.0" stroke="#374151" stroke-width="1.4"/>
+<line x1="366.0" y1="642.0" x2="390.0" y2="642.0" stroke="#c2410c" stroke-width="1.4"/>
+<text x="368.0" y="619.0" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">Q4 CSD19532Q5B</text>
+<text x="338.0" y="642.5" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">G:LOAD_GATE</text>
+<text x="393.0" y="632.5" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">D:VLOAD_24V</text>
+<text x="393.0" y="644.5" text-anchor="start" font-size="7.1" font-weight="600" fill="#c2410c">S:LOAD_SW_OUT</text>
+<rect x="130.0" y="690.0" width="110.0" height="140.8" rx="3" fill="#fffdf5" stroke="#1e293b" stroke-width="1.6"/>
+<text x="185.0" y="685.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">U4: TPS48110-Q1</text>
+<text x="185.0" y="841.8" text-anchor="middle" font-size="8.2" fill="#475569">TPS48110-Q1 (VSSOP-19_DGX_P0.5mm)</text>
+<line x1="130.0" y1="702.8" x2="116.0" y2="702.8" stroke="#374151" stroke-width="1.2"/>
+<text x="127.0" y="700.3" text-anchor="end" font-size="7.2" fill="#64748b">1</text>
+<text x="134.0" y="705.8" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">EN/UVLO</text>
+<text x="113.0" y="705.6" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">TPS_EN</text>
+<line x1="130.0" y1="715.6" x2="116.0" y2="715.6" stroke="#374151" stroke-width="1.2"/>
+<text x="127.0" y="713.1" text-anchor="end" font-size="7.2" fill="#64748b">2</text>
+<text x="134.0" y="718.6" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">OV</text>
+<text x="113.0" y="718.4" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">TPS_OV</text>
+<line x1="130.0" y1="728.4" x2="116.0" y2="728.4" stroke="#374151" stroke-width="1.2"/>
+<text x="127.0" y="725.9" text-anchor="end" font-size="7.2" fill="#64748b">3</text>
+<text x="134.0" y="731.4" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">INP</text>
+<text x="113.0" y="731.2" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">TPS_INP</text>
+<line x1="130.0" y1="741.2" x2="116.0" y2="741.2" stroke="#374151" stroke-width="1.2"/>
+<text x="127.0" y="738.7" text-anchor="end" font-size="7.2" fill="#64748b">4</text>
+<text x="134.0" y="744.2" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">FLT_T</text>
+<text x="113.0" y="744.0" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">LOAD_FLT_T</text>
+<line x1="130.0" y1="754.0" x2="116.0" y2="754.0" stroke="#374151" stroke-width="1.2"/>
+<text x="127.0" y="751.5" text-anchor="end" font-size="7.2" fill="#64748b">5</text>
+<text x="134.0" y="757.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">FLT_I</text>
+<text x="113.0" y="756.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">LOAD_FLT_I</text>
+<line x1="130.0" y1="766.8" x2="116.0" y2="766.8" stroke="#334155" stroke-width="1.2"/>
+<text x="127.0" y="764.3" text-anchor="end" font-size="7.2" fill="#64748b">6</text>
+<text x="134.0" y="769.8" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">GND</text>
+<text x="113.0" y="769.6" text-anchor="end" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="130.0" y1="779.6" x2="116.0" y2="779.6" stroke="#374151" stroke-width="1.2"/>
+<text x="127.0" y="777.1" text-anchor="end" font-size="7.2" fill="#64748b">7</text>
+<text x="134.0" y="782.6" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">IMON</text>
+<text x="113.0" y="782.4" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">TPS_IMON</text>
+<line x1="130.0" y1="792.4" x2="116.0" y2="792.4" stroke="#374151" stroke-width="1.2"/>
+<text x="127.0" y="789.9" text-anchor="end" font-size="7.2" fill="#64748b">8</text>
+<text x="134.0" y="795.4" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">IWRN</text>
+<text x="113.0" y="795.2" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">TPS_IWRN</text>
+<line x1="130.0" y1="805.2" x2="116.0" y2="805.2" stroke="#374151" stroke-width="1.2"/>
+<text x="127.0" y="802.7" text-anchor="end" font-size="7.2" fill="#64748b">9</text>
+<text x="134.0" y="808.2" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">TMR</text>
+<text x="113.0" y="808.0" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">TPS_TMR</text>
+<line x1="130.0" y1="818.0" x2="116.0" y2="818.0" stroke="#c2410c" stroke-width="1.2"/>
+<text x="127.0" y="815.5" text-anchor="end" font-size="7.2" fill="#64748b">10</text>
+<text x="134.0" y="821.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">VS</text>
+<text x="113.0" y="820.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#c2410c">VBAT_BUS</text>
+<line x1="240.0" y1="702.8" x2="254.0" y2="702.8" stroke="#374151" stroke-width="1.2"/>
+<text x="243.0" y="700.3" text-anchor="start" font-size="7.2" fill="#64748b">11</text>
+<text x="236.0" y="705.8" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">ISCP</text>
+<text x="257.0" y="705.6" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">TPS_ISCP</text>
+<line x1="240.0" y1="715.6" x2="254.0" y2="715.6" stroke="#374151" stroke-width="1.2"/>
+<text x="243.0" y="713.1" text-anchor="start" font-size="7.2" fill="#64748b">12</text>
+<text x="236.0" y="718.6" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">CS+</text>
+<text x="257.0" y="718.4" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">LOAD_CS_P</text>
+<line x1="240.0" y1="728.4" x2="254.0" y2="728.4" stroke="#374151" stroke-width="1.2"/>
+<text x="243.0" y="725.9" text-anchor="start" font-size="7.2" fill="#64748b">13</text>
+<text x="236.0" y="731.4" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">CS-</text>
+<text x="257.0" y="731.2" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">LOAD_CS_N</text>
+<line x1="240.0" y1="741.2" x2="254.0" y2="741.2" stroke="#334155" stroke-width="1.2"/>
+<text x="243.0" y="738.7" text-anchor="start" font-size="7.2" fill="#64748b">14</text>
+<text x="236.0" y="744.2" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">DIODE</text>
+<text x="257.0" y="744.0" text-anchor="start" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="240.0" y1="754.0" x2="254.0" y2="754.0" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="243.0" y="751.5" text-anchor="start" font-size="7.2" fill="#64748b">15</text>
+<text x="236.0" y="757.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">NC</text>
+<text x="257.0" y="756.8" text-anchor="start" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="240.0" y1="766.8" x2="254.0" y2="766.8" stroke="#374151" stroke-width="1.2"/>
+<text x="243.0" y="764.3" text-anchor="start" font-size="7.2" fill="#64748b">17</text>
+<text x="236.0" y="769.8" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PU</text>
+<text x="257.0" y="769.6" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">LOAD_GATE</text>
+<line x1="240.0" y1="779.6" x2="254.0" y2="779.6" stroke="#374151" stroke-width="1.2"/>
+<text x="243.0" y="777.1" text-anchor="start" font-size="7.2" fill="#64748b">18</text>
+<text x="236.0" y="782.6" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PD</text>
+<text x="257.0" y="782.4" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">LOAD_GATE</text>
+<line x1="240.0" y1="792.4" x2="254.0" y2="792.4" stroke="#c2410c" stroke-width="1.2"/>
+<text x="243.0" y="789.9" text-anchor="start" font-size="7.2" fill="#64748b">19</text>
+<text x="236.0" y="795.4" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">SRC</text>
+<text x="257.0" y="795.2" text-anchor="start" font-size="7.6" font-weight="600" fill="#c2410c">LOAD_SW_OUT</text>
+<line x1="240.0" y1="805.2" x2="254.0" y2="805.2" stroke="#374151" stroke-width="1.2"/>
+<text x="243.0" y="802.7" text-anchor="start" font-size="7.2" fill="#64748b">20</text>
+<text x="236.0" y="808.2" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">BST</text>
+<text x="257.0" y="808.0" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">TPS_BST</text>
+<circle cx="180.0" cy="920.0" r="14" fill="#f8fafc" stroke="#334155" stroke-width="1.2" />
+<line x1="175.0" y1="913.0" x2="175.0" y2="927.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="178.0" y1="913.0" x2="178.0" y2="927.0" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="3,2"/>
+<line x1="152.0" y1="924.0" x2="175.0" y2="924.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="178.0" y1="914.0" x2="202.0" y2="914.0" stroke="#374151" stroke-width="1.4"/>
+<line x1="178.0" y1="926.0" x2="202.0" y2="926.0" stroke="#334155" stroke-width="1.4"/>
+<text x="180.0" y="903.0" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">Q5 2N7002</text>
+<text x="150.0" y="926.5" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">G:LOAD_EN_INV</text>
+<text x="205.0" y="916.5" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">D:TPS_EN</text>
+<text x="205.0" y="928.5" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">S:GND</text>
+<line x1="336.0" y1="690.0" x2="356.0" y2="690.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="380.0" y1="690.0" x2="400.0" y2="690.0" stroke="#c2410c" stroke-width="1.2"/>
+<rect x="356.0" y="685.8" width="24" height="8.4" fill="#fee2e2" stroke="#0f172a" stroke-width="1.3"/>
+<text x="368.0" y="681.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R19 2mOhm_3W</text>
+<text x="334.0" y="692.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">LOAD_SW_OUT</text>
+<text x="402.0" y="692.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#c2410c">VLOAD_OUT</text>
+<line x1="336.0" y1="713.0" x2="356.0" y2="713.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="380.0" y1="713.0" x2="400.0" y2="713.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="374.0,706.5 374.0,719.5 362.0,713.0" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="362.0" y1="706.5" x2="362.0" y2="719.5" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M 359.5 706.5 L 362.0 706.5 M 362.0 719.5 L 364.5 719.5" stroke="#0f172a" stroke-width="1.3"/>
+<text x="368.0" y="704.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">D_FW SS510</text>
+<text x="334.0" y="715.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">VLOAD_OUT</text>
+<text x="402.0" y="715.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">PGND</text>
+<line x1="336.0" y1="736.0" x2="356.0" y2="736.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="380.0" y1="736.0" x2="400.0" y2="736.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="356.0" y="731.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="368.0" y="727.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R20 931k_1%</text>
+<text x="334.0" y="738.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">VBAT_BUS</text>
+<text x="402.0" y="738.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">TPS_EN</text>
+<line x1="336.0" y1="759.0" x2="356.0" y2="759.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="380.0" y1="759.0" x2="400.0" y2="759.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="356.0" y="754.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="368.0" y="750.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R21 23.2k_1%</text>
+<text x="334.0" y="761.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">TPS_EN</text>
+<text x="402.0" y="761.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">TPS_OV</text>
+<line x1="336.0" y1="782.0" x2="356.0" y2="782.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="380.0" y1="782.0" x2="400.0" y2="782.0" stroke="#334155" stroke-width="1.2"/>
+<rect x="356.0" y="777.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="368.0" y="773.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R22 35.7k_1%</text>
+<text x="334.0" y="784.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">TPS_OV</text>
+<text x="402.0" y="784.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="336.0" y1="805.0" x2="356.0" y2="805.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="380.0" y1="805.0" x2="400.0" y2="805.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="356.0" y="800.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="368.0" y="796.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R23 100R_1%</text>
+<text x="334.0" y="807.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">LOAD_SW_OUT</text>
+<text x="402.0" y="807.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">LOAD_CS_P</text>
+<line x1="336.0" y1="828.0" x2="356.0" y2="828.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="380.0" y1="828.0" x2="400.0" y2="828.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="356.0" y="823.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="368.0" y="819.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R24 100R_1%</text>
+<text x="334.0" y="830.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">VLOAD_OUT</text>
+<text x="402.0" y="830.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">LOAD_CS_N</text>
+<line x1="336.0" y1="851.0" x2="356.0" y2="851.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="380.0" y1="851.0" x2="400.0" y2="851.0" stroke="#334155" stroke-width="1.2"/>
+<rect x="356.0" y="846.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="368.0" y="842.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R25 10k_1%</text>
+<text x="334.0" y="853.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">TPS_IMON</text>
+<text x="402.0" y="853.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="336.0" y1="874.0" x2="356.0" y2="874.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="380.0" y1="874.0" x2="400.0" y2="874.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="356.0" y="869.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="368.0" y="865.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R26 1k</text>
+<text x="334.0" y="876.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">TPS_IMON</text>
+<text x="402.0" y="876.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">ADC_IMON</text>
+<line x1="336.0" y1="897.0" x2="356.0" y2="897.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="380.0" y1="897.0" x2="400.0" y2="897.0" stroke="#334155" stroke-width="1.2"/>
+<rect x="356.0" y="892.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="368.0" y="888.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R27 10k_1%</text>
+<text x="334.0" y="899.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">TPS_IWRN</text>
+<text x="402.0" y="899.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="336.0" y1="920.0" x2="356.0" y2="920.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="380.0" y1="920.0" x2="400.0" y2="920.0" stroke="#334155" stroke-width="1.2"/>
+<rect x="356.0" y="915.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="368.0" y="911.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R28 20k_1%</text>
+<text x="334.0" y="922.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">TPS_ISCP</text>
+<text x="402.0" y="922.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="336.0" y1="943.0" x2="356.0" y2="943.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="380.0" y1="943.0" x2="400.0" y2="943.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="365.0" y1="936.0" x2="365.0" y2="950.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="371.0" y1="936.0" x2="371.0" y2="950.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="356.0" y1="943.0" x2="365.0" y2="943.0" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="371.0" y1="943.0" x2="380.0" y2="943.0" stroke="#0f172a" stroke-width="1.2"/>
+<text x="368.0" y="934.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C7 47nF_25V</text>
+<text x="334.0" y="945.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">TPS_TMR</text>
+<text x="402.0" y="945.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="336.0" y1="966.0" x2="356.0" y2="966.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="380.0" y1="966.0" x2="400.0" y2="966.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="365.0" y1="959.0" x2="365.0" y2="973.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="371.0" y1="959.0" x2="371.0" y2="973.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="356.0" y1="966.0" x2="365.0" y2="966.0" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="371.0" y1="966.0" x2="380.0" y2="966.0" stroke="#0f172a" stroke-width="1.2"/>
+<text x="368.0" y="957.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C8 100nF_25V</text>
+<text x="334.0" y="968.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">TPS_BST</text>
+<text x="402.0" y="968.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#c2410c">LOAD_SW_OUT</text>
+<line x1="336.0" y1="989.0" x2="356.0" y2="989.0" stroke="#1d4ed8" stroke-width="1.2"/>
+<line x1="380.0" y1="989.0" x2="400.0" y2="989.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="356.0" y="984.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="368.0" y="980.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R29 10k</text>
+<text x="334.0" y="991.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#1d4ed8">+3V3</text>
+<text x="402.0" y="991.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">TPS_INP</text>
+<rect x="542" y="102" width="548" height="520" rx="6" fill="#fff" stroke="#a16207" stroke-width="1.4" stroke-dasharray="6,3"/>
+<rect x="550" y="93" width="394" height="18" rx="4" fill="#a16207"/>
+<text x="558" y="105.5" font-size="9.2" font-weight="700" fill="#fff">BLOCK B: 100V SYNCHRONOUS BUCK MPPT (UCC27211 + STM32 TIM1)</text>
+<rect x="630.0" y="140.0" width="112.0" height="87.0" rx="3" fill="#fffdf5" stroke="#1e293b" stroke-width="1.6"/>
+<text x="686.0" y="135.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">U1: UCC27211DDAR</text>
+<text x="686.0" y="238.0" text-anchor="middle" font-size="8.2" fill="#475569">UCC27211DDAR (HSOIC-8-1EP_DDA_PowerPAD)</text>
+<line x1="630.0" y1="154.5" x2="616.0" y2="154.5" stroke="#374151" stroke-width="1.2"/>
+<text x="627.0" y="152.0" text-anchor="end" font-size="7.2" fill="#64748b">1</text>
+<text x="634.0" y="157.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">VDD</text>
+<text x="613.0" y="157.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">+12V_DRV</text>
+<line x1="630.0" y1="169.0" x2="616.0" y2="169.0" stroke="#374151" stroke-width="1.2"/>
+<text x="627.0" y="166.5" text-anchor="end" font-size="7.2" fill="#64748b">2</text>
+<text x="634.0" y="172.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">HB</text>
+<text x="613.0" y="171.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">DRV_HB</text>
+<line x1="630.0" y1="183.5" x2="616.0" y2="183.5" stroke="#374151" stroke-width="1.2"/>
+<text x="627.0" y="181.0" text-anchor="end" font-size="7.2" fill="#64748b">3</text>
+<text x="634.0" y="186.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">HO</text>
+<text x="613.0" y="186.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">DRV_HO</text>
+<line x1="630.0" y1="198.0" x2="616.0" y2="198.0" stroke="#a16207" stroke-width="1.2"/>
+<text x="627.0" y="195.5" text-anchor="end" font-size="7.2" fill="#64748b">4</text>
+<text x="634.0" y="201.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">HS</text>
+<text x="613.0" y="200.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#a16207">SW_NODE</text>
+<line x1="630.0" y1="212.5" x2="616.0" y2="212.5" stroke="#374151" stroke-width="1.2"/>
+<text x="627.0" y="210.0" text-anchor="end" font-size="7.2" fill="#64748b">5</text>
+<text x="634.0" y="215.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">HI</text>
+<text x="613.0" y="215.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">PWM_HI</text>
+<line x1="742.0" y1="154.5" x2="756.0" y2="154.5" stroke="#374151" stroke-width="1.2"/>
+<text x="745.0" y="152.0" text-anchor="start" font-size="7.2" fill="#64748b">6</text>
+<text x="738.0" y="157.5" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">LI</text>
+<text x="759.0" y="157.3" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">PWM_LI</text>
+<line x1="742.0" y1="169.0" x2="756.0" y2="169.0" stroke="#334155" stroke-width="1.2"/>
+<text x="745.0" y="166.5" text-anchor="start" font-size="7.2" fill="#64748b">7</text>
+<text x="738.0" y="172.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">VSS</text>
+<text x="759.0" y="171.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#334155">PGND</text>
+<line x1="742.0" y1="183.5" x2="756.0" y2="183.5" stroke="#374151" stroke-width="1.2"/>
+<text x="745.0" y="181.0" text-anchor="start" font-size="7.2" fill="#64748b">8</text>
+<text x="738.0" y="186.5" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">LO</text>
+<text x="759.0" y="186.3" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">DRV_LO</text>
+<line x1="742.0" y1="198.0" x2="756.0" y2="198.0" stroke="#334155" stroke-width="1.2"/>
+<text x="745.0" y="195.5" text-anchor="start" font-size="7.2" fill="#64748b">9</text>
+<text x="738.0" y="201.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">EP</text>
+<text x="759.0" y="200.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#334155">PGND</text>
+<rect x="900.0" y="140.0" width="104.0" height="81.0" rx="3" fill="#fffdf5" stroke="#1e293b" stroke-width="1.6"/>
+<text x="952.0" y="135.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">U7: INA228_PV_0x40</text>
+<text x="952.0" y="232.0" text-anchor="middle" font-size="8.2" fill="#475569">INA228AIDGSR (VSSOP-10_DGS_P0.5mm)</text>
+<line x1="900.0" y1="153.5" x2="886.0" y2="153.5" stroke="#334155" stroke-width="1.2"/>
+<text x="897.0" y="151.0" text-anchor="end" font-size="7.2" fill="#64748b">1</text>
+<text x="904.0" y="156.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">A1</text>
+<text x="883.0" y="156.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="900.0" y1="167.0" x2="886.0" y2="167.0" stroke="#334155" stroke-width="1.2"/>
+<text x="897.0" y="164.5" text-anchor="end" font-size="7.2" fill="#64748b">2</text>
+<text x="904.0" y="170.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">A0</text>
+<text x="883.0" y="169.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="900.0" y1="180.5" x2="886.0" y2="180.5" stroke="#374151" stroke-width="1.2"/>
+<text x="897.0" y="178.0" text-anchor="end" font-size="7.2" fill="#64748b">3</text>
+<text x="904.0" y="183.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">ALERT</text>
+<text x="883.0" y="183.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">INA1_ALERT</text>
+<line x1="900.0" y1="194.0" x2="886.0" y2="194.0" stroke="#0f766e" stroke-width="1.2"/>
+<text x="897.0" y="191.5" text-anchor="end" font-size="7.2" fill="#64748b">4</text>
+<text x="904.0" y="197.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">SDA</text>
+<text x="883.0" y="196.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#0f766e">I2C1_SDA</text>
+<line x1="900.0" y1="207.5" x2="886.0" y2="207.5" stroke="#0f766e" stroke-width="1.2"/>
+<text x="897.0" y="205.0" text-anchor="end" font-size="7.2" fill="#64748b">5</text>
+<text x="904.0" y="210.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">SCL</text>
+<text x="883.0" y="210.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#0f766e">I2C1_SCL</text>
+<line x1="1004.0" y1="153.5" x2="1018.0" y2="153.5" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="1007.0" y="151.0" text-anchor="start" font-size="7.2" fill="#64748b">6</text>
+<text x="1000.0" y="156.5" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">VS</text>
+<text x="1021.0" y="156.3" text-anchor="start" font-size="7.6" font-weight="600" fill="#1d4ed8">+3V3</text>
+<line x1="1004.0" y1="167.0" x2="1018.0" y2="167.0" stroke="#334155" stroke-width="1.2"/>
+<text x="1007.0" y="164.5" text-anchor="start" font-size="7.2" fill="#64748b">7</text>
+<text x="1000.0" y="170.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">GND</text>
+<text x="1021.0" y="169.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="1004.0" y1="180.5" x2="1018.0" y2="180.5" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="1007.0" y="178.0" text-anchor="start" font-size="7.2" fill="#64748b">8</text>
+<text x="1000.0" y="183.5" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">VBUS</text>
+<text x="1021.0" y="183.3" text-anchor="start" font-size="7.6" font-weight="600" fill="#b91c1c">VAC_BUS</text>
+<line x1="1004.0" y1="194.0" x2="1018.0" y2="194.0" stroke="#374151" stroke-width="1.2"/>
+<text x="1007.0" y="191.5" text-anchor="start" font-size="7.2" fill="#64748b">9</text>
+<text x="1000.0" y="197.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">IN-</text>
+<text x="1021.0" y="196.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">INA1_INM</text>
+<line x1="1004.0" y1="207.5" x2="1018.0" y2="207.5" stroke="#374151" stroke-width="1.2"/>
+<text x="1007.0" y="205.0" text-anchor="start" font-size="7.2" fill="#64748b">10</text>
+<text x="1000.0" y="210.5" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">IN+</text>
+<text x="1021.0" y="210.3" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">INA1_INP</text>
+<circle cx="635.0" cy="290.0" r="14" fill="#f8fafc" stroke="#334155" stroke-width="1.2" />
+<line x1="630.0" y1="283.0" x2="630.0" y2="297.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="633.0" y1="283.0" x2="633.0" y2="297.0" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="3,2"/>
+<line x1="607.0" y1="294.0" x2="630.0" y2="294.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="633.0" y1="284.0" x2="657.0" y2="284.0" stroke="#b91c1c" stroke-width="1.4"/>
+<line x1="633.0" y1="296.0" x2="657.0" y2="296.0" stroke="#a16207" stroke-width="1.4"/>
+<text x="635.0" y="273.0" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">Q2 CSD19532Q5B</text>
+<text x="605.0" y="296.5" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">G:HS_G</text>
+<text x="660.0" y="286.5" text-anchor="start" font-size="7.1" font-weight="600" fill="#b91c1c">D:VAC_BUS</text>
+<text x="660.0" y="298.5" text-anchor="start" font-size="7.1" font-weight="600" fill="#a16207">S:SW_NODE</text>
+<circle cx="835.0" cy="290.0" r="14" fill="#f8fafc" stroke="#334155" stroke-width="1.2" />
+<line x1="830.0" y1="283.0" x2="830.0" y2="297.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="833.0" y1="283.0" x2="833.0" y2="297.0" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="3,2"/>
+<line x1="807.0" y1="294.0" x2="830.0" y2="294.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="833.0" y1="284.0" x2="857.0" y2="284.0" stroke="#a16207" stroke-width="1.4"/>
+<line x1="833.0" y1="296.0" x2="857.0" y2="296.0" stroke="#334155" stroke-width="1.4"/>
+<text x="835.0" y="273.0" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">Q3 CSD19532Q5B</text>
+<text x="805.0" y="296.5" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">G:LS_G</text>
+<text x="860.0" y="286.5" text-anchor="start" font-size="7.1" font-weight="600" fill="#a16207">D:SW_NODE</text>
+<text x="860.0" y="298.5" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">S:PGND</text>
+<line x1="953.0" y1="290.0" x2="973.0" y2="290.0" stroke="#a16207" stroke-width="1.2"/>
+<line x1="997.0" y1="290.0" x2="1017.0" y2="290.0" stroke="#c2410c" stroke-width="1.2"/>
+<path d="M 973.0 290.0 Q 976.0 280.0 979.0 290.0 Q 982.0 280.0 985.0 290.0 Q 988.0 280.0 991.0 290.0 Q 994.0 280.0 997.0 290.0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="974.0" y1="280.5" x2="996.0" y2="280.5" stroke="#0f172a" stroke-width="1.0"/>
+<text x="985.0" y="281.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">L1 22uH_16A</text>
+<text x="951.0" y="292.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#a16207">SW_NODE</text>
+<text x="1019.0" y="292.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#c2410c">VBAT_PRE</text>
+<line x1="603.0" y1="355.0" x2="623.0" y2="355.0" stroke="#b91c1c" stroke-width="1.2"/>
+<line x1="647.0" y1="355.0" x2="667.0" y2="355.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="632.0" y1="348.0" x2="632.0" y2="362.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="638.0" y1="348.0" x2="638.0" y2="362.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="623.0" y1="355.0" x2="632.0" y2="355.0" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="638.0" y1="355.0" x2="647.0" y2="355.0" stroke="#0f172a" stroke-width="1.2"/>
+<text x="635.0" y="346.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C2 10uF_100V</text>
+<text x="601.0" y="357.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#b91c1c">VAC_BUS</text>
+<text x="669.0" y="357.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">PGND</text>
+<line x1="781.0" y1="355.0" x2="801.0" y2="355.0" stroke="#b91c1c" stroke-width="1.2"/>
+<line x1="825.0" y1="355.0" x2="845.0" y2="355.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="810.0" y1="348.0" x2="810.0" y2="362.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="816.0" y1="348.0" x2="816.0" y2="362.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="801.0" y1="355.0" x2="810.0" y2="355.0" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="816.0" y1="355.0" x2="825.0" y2="355.0" stroke="#0f172a" stroke-width="1.2"/>
+<text x="813.0" y="346.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C3 10uF_100V</text>
+<text x="779.0" y="357.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#b91c1c">VAC_BUS</text>
+<text x="847.0" y="357.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">PGND</text>
+<line x1="959.0" y1="355.0" x2="979.0" y2="355.0" stroke="#b91c1c" stroke-width="1.2"/>
+<line x1="1003.0" y1="355.0" x2="1023.0" y2="355.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="988.0" y1="347.0" x2="988.0" y2="363.0" stroke="#0f172a" stroke-width="2.0"/>
+<path d="M 996.0 347.0 Q 992.0 355.0 996.0 363.0" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+<text x="983.0" y="348.0" font-size="8" font-weight="700" fill="#dc2626">+</text>
+<text x="991.0" y="346.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C_E1 220uF_100V</text>
+<text x="957.0" y="357.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#b91c1c">VAC_BUS</text>
+<text x="1025.0" y="357.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">PGND</text>
+<line x1="603.0" y1="389.0" x2="623.0" y2="389.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="647.0" y1="389.0" x2="667.0" y2="389.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="632.0" y1="382.0" x2="632.0" y2="396.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="638.0" y1="382.0" x2="638.0" y2="396.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="623.0" y1="389.0" x2="632.0" y2="389.0" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="638.0" y1="389.0" x2="647.0" y2="389.0" stroke="#0f172a" stroke-width="1.2"/>
+<text x="635.0" y="380.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C4 10uF_63V</text>
+<text x="601.0" y="391.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">VBAT_BUS</text>
+<text x="669.0" y="391.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">PGND</text>
+<line x1="781.0" y1="389.0" x2="801.0" y2="389.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="825.0" y1="389.0" x2="845.0" y2="389.0" stroke="#c2410c" stroke-width="1.2"/>
+<rect x="801.0" y="384.8" width="24" height="8.4" fill="#fee2e2" stroke="#0f172a" stroke-width="1.3"/>
+<text x="813.0" y="380.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R2 2mOhm_3W</text>
+<text x="779.0" y="391.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">VBAT_PRE</text>
+<text x="847.0" y="391.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#c2410c">VBAT_BUS</text>
+<line x1="959.0" y1="389.0" x2="979.0" y2="389.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="1003.0" y1="389.0" x2="1023.0" y2="389.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="979.0" y="384.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="991.0" y="380.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">RG1 4.7R</text>
+<text x="957.0" y="391.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">DRV_HO</text>
+<text x="1025.0" y="391.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">HS_G</text>
+<line x1="603.0" y1="423.0" x2="623.0" y2="423.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="647.0" y1="423.0" x2="667.0" y2="423.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="623.0" y="418.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="635.0" y="414.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">RG2 4.7R</text>
+<text x="601.0" y="425.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">DRV_LO</text>
+<text x="669.0" y="425.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">LS_G</text>
+<line x1="781.0" y1="423.0" x2="801.0" y2="423.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="825.0" y1="423.0" x2="845.0" y2="423.0" stroke="#a16207" stroke-width="1.2"/>
+<line x1="810.0" y1="416.0" x2="810.0" y2="430.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="816.0" y1="416.0" x2="816.0" y2="430.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="801.0" y1="423.0" x2="810.0" y2="423.0" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="816.0" y1="423.0" x2="825.0" y2="423.0" stroke="#0f172a" stroke-width="1.2"/>
+<text x="813.0" y="414.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C5 100nF_25V</text>
+<text x="779.0" y="425.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">DRV_HB</text>
+<text x="847.0" y="425.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#a16207">SW_NODE</text>
+<line x1="959.0" y1="423.0" x2="979.0" y2="423.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="1003.0" y1="423.0" x2="1023.0" y2="423.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="988.0" y1="416.0" x2="988.0" y2="430.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="994.0" y1="416.0" x2="994.0" y2="430.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="979.0" y1="423.0" x2="988.0" y2="423.0" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="994.0" y1="423.0" x2="1003.0" y2="423.0" stroke="#0f172a" stroke-width="1.2"/>
+<text x="991.0" y="414.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C6 2.2uF_25V</text>
+<text x="957.0" y="425.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">+12V_DRV</text>
+<text x="1025.0" y="425.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">PGND</text>
+<line x1="603.0" y1="457.0" x2="623.0" y2="457.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="647.0" y1="457.0" x2="667.0" y2="457.0" stroke="#334155" stroke-width="1.2"/>
+<rect x="623.0" y="452.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="635.0" y="448.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R3 10k</text>
+<text x="601.0" y="459.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">PWM_HI</text>
+<text x="669.0" y="459.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">PGND</text>
+<line x1="781.0" y1="457.0" x2="801.0" y2="457.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="825.0" y1="457.0" x2="845.0" y2="457.0" stroke="#334155" stroke-width="1.2"/>
+<rect x="801.0" y="452.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="813.0" y="448.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R4 10k</text>
+<text x="779.0" y="459.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">PWM_LI</text>
+<text x="847.0" y="459.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">PGND</text>
+<line x1="959.0" y1="457.0" x2="979.0" y2="457.0" stroke="#b91c1c" stroke-width="1.2"/>
+<line x1="1003.0" y1="457.0" x2="1023.0" y2="457.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="979.0" y="452.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="991.0" y="448.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R5 10R</text>
+<text x="957.0" y="459.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#b91c1c">VAC_PRE</text>
+<text x="1025.0" y="459.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">INA1_INP</text>
+<line x1="603.0" y1="491.0" x2="623.0" y2="491.0" stroke="#b91c1c" stroke-width="1.2"/>
+<line x1="647.0" y1="491.0" x2="667.0" y2="491.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="623.0" y="486.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="635.0" y="482.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R6 10R</text>
+<text x="601.0" y="493.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#b91c1c">VAC_BUS</text>
+<text x="669.0" y="493.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">INA1_INM</text>
+<line x1="781.0" y1="491.0" x2="801.0" y2="491.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="825.0" y1="491.0" x2="845.0" y2="491.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="801.0" y="486.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="813.0" y="482.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R7 10R</text>
+<text x="779.0" y="493.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">VBAT_PRE</text>
+<text x="847.0" y="493.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">INA2_INP</text>
+<line x1="959.0" y1="491.0" x2="979.0" y2="491.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="1003.0" y1="491.0" x2="1023.0" y2="491.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="979.0" y="486.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="991.0" y="482.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R8 10R</text>
+<text x="957.0" y="493.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">VBAT_BUS</text>
+<text x="1025.0" y="493.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">INA2_INM</text>
+<rect x="542" y="642" width="548" height="398" rx="6" fill="#fff" stroke="#1d4ed8" stroke-width="1.4" stroke-dasharray="6,3"/>
+<rect x="550" y="633" width="355" height="18" rx="4" fill="#1d4ed8"/>
+<text x="558" y="645.5" font-size="9.2" font-weight="700" fill="#fff">BLOCK E: 100V AUX POWER (12V DRV + 5V COM + 3.3V LDO)</text>
+<rect x="628.0" y="676.0" width="102.0" height="81.0" rx="3" fill="#fffdf5" stroke="#1e293b" stroke-width="1.6"/>
+<text x="679.0" y="671.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">U5: LM5164_12V</text>
+<text x="679.0" y="768.0" text-anchor="middle" font-size="8.2" fill="#475569">LM5164DDAR (HSOIC-8-1EP_DDA_PowerPAD)</text>
+<line x1="628.0" y1="689.5" x2="614.0" y2="689.5" stroke="#334155" stroke-width="1.2"/>
+<text x="625.0" y="687.0" text-anchor="end" font-size="7.2" fill="#64748b">1</text>
+<text x="632.0" y="692.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">GND</text>
+<text x="611.0" y="692.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="628.0" y1="703.0" x2="614.0" y2="703.0" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="625.0" y="700.5" text-anchor="end" font-size="7.2" fill="#64748b">2</text>
+<text x="632.0" y="706.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">VIN</text>
+<text x="611.0" y="705.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#b91c1c">VIN_OR</text>
+<line x1="628.0" y1="716.5" x2="614.0" y2="716.5" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="625.0" y="714.0" text-anchor="end" font-size="7.2" fill="#64748b">3</text>
+<text x="632.0" y="719.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">EN/UVLO</text>
+<text x="611.0" y="719.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#b91c1c">VIN_OR</text>
+<line x1="628.0" y1="730.0" x2="614.0" y2="730.0" stroke="#374151" stroke-width="1.2"/>
+<text x="625.0" y="727.5" text-anchor="end" font-size="7.2" fill="#64748b">4</text>
+<text x="632.0" y="733.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">FB</text>
+<text x="611.0" y="732.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">U5_FB</text>
+<line x1="628.0" y1="743.5" x2="614.0" y2="743.5" stroke="#a16207" stroke-width="1.2"/>
+<text x="625.0" y="741.0" text-anchor="end" font-size="7.2" fill="#64748b">5</text>
+<text x="632.0" y="746.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">SW</text>
+<text x="611.0" y="746.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#a16207">U5_SW</text>
+<line x1="730.0" y1="689.5" x2="744.0" y2="689.5" stroke="#374151" stroke-width="1.2"/>
+<text x="733.0" y="687.0" text-anchor="start" font-size="7.2" fill="#64748b">6</text>
+<text x="726.0" y="692.5" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PGOOD</text>
+<text x="747.0" y="692.3" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">PG_12V</text>
+<line x1="730.0" y1="703.0" x2="744.0" y2="703.0" stroke="#374151" stroke-width="1.2"/>
+<text x="733.0" y="700.5" text-anchor="start" font-size="7.2" fill="#64748b">7</text>
+<text x="726.0" y="706.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">BST</text>
+<text x="747.0" y="705.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">U5_BST</text>
+<line x1="730.0" y1="716.5" x2="744.0" y2="716.5" stroke="#374151" stroke-width="1.2"/>
+<text x="733.0" y="714.0" text-anchor="start" font-size="7.2" fill="#64748b">8</text>
+<text x="726.0" y="719.5" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">RON</text>
+<text x="747.0" y="719.3" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">U5_RON</text>
+<line x1="730.0" y1="730.0" x2="744.0" y2="730.0" stroke="#334155" stroke-width="1.2"/>
+<text x="733.0" y="727.5" text-anchor="start" font-size="7.2" fill="#64748b">9</text>
+<text x="726.0" y="733.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">EP</text>
+<text x="747.0" y="732.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<rect x="896.0" y="676.0" width="102.0" height="81.0" rx="3" fill="#fffdf5" stroke="#1e293b" stroke-width="1.6"/>
+<text x="947.0" y="671.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">U6: LM5164_5V</text>
+<text x="947.0" y="768.0" text-anchor="middle" font-size="8.2" fill="#475569">LM5164DDAR (HSOIC-8-1EP_DDA_PowerPAD)</text>
+<line x1="896.0" y1="689.5" x2="882.0" y2="689.5" stroke="#334155" stroke-width="1.2"/>
+<text x="893.0" y="687.0" text-anchor="end" font-size="7.2" fill="#64748b">1</text>
+<text x="900.0" y="692.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">GND</text>
+<text x="879.0" y="692.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="896.0" y1="703.0" x2="882.0" y2="703.0" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="893.0" y="700.5" text-anchor="end" font-size="7.2" fill="#64748b">2</text>
+<text x="900.0" y="706.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">VIN</text>
+<text x="879.0" y="705.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#b91c1c">VIN_OR</text>
+<line x1="896.0" y1="716.5" x2="882.0" y2="716.5" stroke="#b91c1c" stroke-width="1.2"/>
+<text x="893.0" y="714.0" text-anchor="end" font-size="7.2" fill="#64748b">3</text>
+<text x="900.0" y="719.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">EN/UVLO</text>
+<text x="879.0" y="719.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#b91c1c">VIN_OR</text>
+<line x1="896.0" y1="730.0" x2="882.0" y2="730.0" stroke="#374151" stroke-width="1.2"/>
+<text x="893.0" y="727.5" text-anchor="end" font-size="7.2" fill="#64748b">4</text>
+<text x="900.0" y="733.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">FB</text>
+<text x="879.0" y="732.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">U6_FB</text>
+<line x1="896.0" y1="743.5" x2="882.0" y2="743.5" stroke="#a16207" stroke-width="1.2"/>
+<text x="893.0" y="741.0" text-anchor="end" font-size="7.2" fill="#64748b">5</text>
+<text x="900.0" y="746.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">SW</text>
+<text x="879.0" y="746.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#a16207">U6_SW</text>
+<line x1="998.0" y1="689.5" x2="1012.0" y2="689.5" stroke="#374151" stroke-width="1.2"/>
+<text x="1001.0" y="687.0" text-anchor="start" font-size="7.2" fill="#64748b">6</text>
+<text x="994.0" y="692.5" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PGOOD</text>
+<text x="1015.0" y="692.3" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">PG_5V</text>
+<line x1="998.0" y1="703.0" x2="1012.0" y2="703.0" stroke="#374151" stroke-width="1.2"/>
+<text x="1001.0" y="700.5" text-anchor="start" font-size="7.2" fill="#64748b">7</text>
+<text x="994.0" y="706.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">BST</text>
+<text x="1015.0" y="705.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">U6_BST</text>
+<line x1="998.0" y1="716.5" x2="1012.0" y2="716.5" stroke="#374151" stroke-width="1.2"/>
+<text x="1001.0" y="714.0" text-anchor="start" font-size="7.2" fill="#64748b">8</text>
+<text x="994.0" y="719.5" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">RON</text>
+<text x="1015.0" y="719.3" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">U6_RON</text>
+<line x1="998.0" y1="730.0" x2="1012.0" y2="730.0" stroke="#334155" stroke-width="1.2"/>
+<text x="1001.0" y="727.5" text-anchor="start" font-size="7.2" fill="#64748b">9</text>
+<text x="994.0" y="733.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">EP</text>
+<text x="1015.0" y="732.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<rect x="896.0" y="825.0" width="96.0" height="54.0" rx="3" fill="#fffdf5" stroke="#1e293b" stroke-width="1.6"/>
+<text x="944.0" y="820.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">U12: TLV75533PDBVR</text>
+<text x="944.0" y="890.0" text-anchor="middle" font-size="8.2" fill="#475569">TLV75533PDBVR (SOT-23-5)</text>
+<line x1="896.0" y1="838.5" x2="882.0" y2="838.5" stroke="#374151" stroke-width="1.2"/>
+<text x="893.0" y="836.0" text-anchor="end" font-size="7.2" fill="#64748b">1</text>
+<text x="900.0" y="841.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">IN</text>
+<text x="879.0" y="841.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">+5V_SYS</text>
+<line x1="896.0" y1="852.0" x2="882.0" y2="852.0" stroke="#334155" stroke-width="1.2"/>
+<text x="893.0" y="849.5" text-anchor="end" font-size="7.2" fill="#64748b">2</text>
+<text x="900.0" y="855.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">GND</text>
+<text x="879.0" y="854.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="896.0" y1="865.5" x2="882.0" y2="865.5" stroke="#374151" stroke-width="1.2"/>
+<text x="893.0" y="863.0" text-anchor="end" font-size="7.2" fill="#64748b">3</text>
+<text x="900.0" y="868.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">EN</text>
+<text x="879.0" y="868.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">+5V_SYS</text>
+<line x1="992.0" y1="838.5" x2="1006.0" y2="838.5" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="995.0" y="836.0" text-anchor="start" font-size="7.2" fill="#64748b">4</text>
+<text x="988.0" y="841.5" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">NC</text>
+<text x="1009.0" y="841.3" text-anchor="start" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="992.0" y1="852.0" x2="1006.0" y2="852.0" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="995.0" y="849.5" text-anchor="start" font-size="7.2" fill="#64748b">5</text>
+<text x="988.0" y="855.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">OUT</text>
+<text x="1009.0" y="854.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#1d4ed8">+3V3</text>
+<line x1="602.0" y1="830.0" x2="622.0" y2="830.0" stroke="#b91c1c" stroke-width="1.2"/>
+<line x1="646.0" y1="830.0" x2="666.0" y2="830.0" stroke="#b91c1c" stroke-width="1.2"/>
+<polygon points="640.0,823.5 640.0,836.5 628.0,830.0" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="628.0" y1="823.5" x2="628.0" y2="836.5" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M 625.5 823.5 L 628.0 823.5 M 628.0 836.5 L 630.5 836.5" stroke="#0f172a" stroke-width="1.3"/>
+<text x="634.0" y="821.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">D_OR1 SS310</text>
+<text x="600.0" y="832.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#b91c1c">VIN_OR</text>
+<text x="668.0" y="832.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#b91c1c">VAC_BUS</text>
+<line x1="742.0" y1="830.0" x2="762.0" y2="830.0" stroke="#b91c1c" stroke-width="1.2"/>
+<line x1="786.0" y1="830.0" x2="806.0" y2="830.0" stroke="#c2410c" stroke-width="1.2"/>
+<polygon points="780.0,823.5 780.0,836.5 768.0,830.0" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="768.0" y1="823.5" x2="768.0" y2="836.5" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M 765.5 823.5 L 768.0 823.5 M 768.0 836.5 L 770.5 836.5" stroke="#0f172a" stroke-width="1.3"/>
+<text x="774.0" y="821.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">D_OR2 SS310</text>
+<text x="740.0" y="832.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#b91c1c">VIN_OR</text>
+<text x="808.0" y="832.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#c2410c">VBAT_BUS</text>
+<line x1="602.0" y1="854.0" x2="622.0" y2="854.0" stroke="#a16207" stroke-width="1.2"/>
+<line x1="646.0" y1="854.0" x2="666.0" y2="854.0" stroke="#374151" stroke-width="1.2"/>
+<path d="M 622.0 854.0 Q 625.0 844.0 628.0 854.0 Q 631.0 844.0 634.0 854.0 Q 637.0 844.0 640.0 854.0 Q 643.0 844.0 646.0 854.0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="623.0" y1="844.5" x2="645.0" y2="844.5" stroke="#0f172a" stroke-width="1.0"/>
+<text x="634.0" y="845.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">L2 33uH_1.5A</text>
+<text x="600.0" y="856.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#a16207">U5_SW</text>
+<text x="668.0" y="856.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">+12V_DRV</text>
+<line x1="742.0" y1="854.0" x2="762.0" y2="854.0" stroke="#a16207" stroke-width="1.2"/>
+<line x1="786.0" y1="854.0" x2="806.0" y2="854.0" stroke="#374151" stroke-width="1.2"/>
+<path d="M 762.0 854.0 Q 765.0 844.0 768.0 854.0 Q 771.0 844.0 774.0 854.0 Q 777.0 844.0 780.0 854.0 Q 783.0 844.0 786.0 854.0" fill="none" stroke="#0f172a" stroke-width="1.6"/>
+<line x1="763.0" y1="844.5" x2="785.0" y2="844.5" stroke="#0f172a" stroke-width="1.0"/>
+<text x="774.0" y="845.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">L3 22uH_1.8A</text>
+<text x="740.0" y="856.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#a16207">U6_SW</text>
+<text x="808.0" y="856.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">+5V_AUX</text>
+<line x1="602.0" y1="878.0" x2="622.0" y2="878.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="646.0" y1="878.0" x2="666.0" y2="878.0" stroke="#374151" stroke-width="1.2"/>
+<polygon points="640.0,871.5 640.0,884.5 628.0,878.0" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="628.0" y1="871.5" x2="628.0" y2="884.5" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M 625.5 871.5 L 628.0 871.5 M 628.0 884.5 L 630.5 884.5" stroke="#0f172a" stroke-width="1.3"/>
+<text x="634.0" y="869.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">D_USB SS14</text>
+<text x="600.0" y="880.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">+5V_SYS</text>
+<text x="668.0" y="880.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">VBUS_5V</text>
+<line x1="742.0" y1="878.0" x2="762.0" y2="878.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="786.0" y1="878.0" x2="806.0" y2="878.0" stroke="#374151" stroke-width="1.2"/>
+<polygon points="780.0,871.5 780.0,884.5 768.0,878.0" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="768.0" y1="871.5" x2="768.0" y2="884.5" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M 765.5 871.5 L 768.0 871.5 M 768.0 884.5 L 770.5 884.5" stroke="#0f172a" stroke-width="1.3"/>
+<text x="774.0" y="869.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">D_5V SS14</text>
+<text x="740.0" y="880.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">+5V_SYS</text>
+<text x="808.0" y="880.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">+5V_AUX</text>
+<line x1="602.0" y1="902.0" x2="622.0" y2="902.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="646.0" y1="902.0" x2="666.0" y2="902.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="622.0" y="897.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="634.0" y="893.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R30 909k_1%</text>
+<text x="600.0" y="904.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">+12V_DRV</text>
+<text x="668.0" y="904.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">U5_FB</text>
+<line x1="742.0" y1="902.0" x2="762.0" y2="902.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="786.0" y1="902.0" x2="806.0" y2="902.0" stroke="#334155" stroke-width="1.2"/>
+<rect x="762.0" y="897.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="774.0" y="893.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R31 100k_1%</text>
+<text x="740.0" y="904.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">U5_FB</text>
+<text x="808.0" y="904.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="602.0" y1="926.0" x2="622.0" y2="926.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="646.0" y1="926.0" x2="666.0" y2="926.0" stroke="#334155" stroke-width="1.2"/>
+<rect x="622.0" y="921.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="634.0" y="917.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R32 100k_1%</text>
+<text x="600.0" y="928.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">U5_RON</text>
+<text x="668.0" y="928.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="742.0" y1="926.0" x2="762.0" y2="926.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="786.0" y1="926.0" x2="806.0" y2="926.0" stroke="#a16207" stroke-width="1.2"/>
+<line x1="771.0" y1="919.0" x2="771.0" y2="933.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="777.0" y1="919.0" x2="777.0" y2="933.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="762.0" y1="926.0" x2="771.0" y2="926.0" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="777.0" y1="926.0" x2="786.0" y2="926.0" stroke="#0f172a" stroke-width="1.2"/>
+<text x="774.0" y="917.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C9 2.2nF_50V</text>
+<text x="740.0" y="928.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">U5_BST</text>
+<text x="808.0" y="928.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#a16207">U5_SW</text>
+<line x1="602.0" y1="950.0" x2="622.0" y2="950.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="646.0" y1="950.0" x2="666.0" y2="950.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="622.0" y="945.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="634.0" y="941.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R33 316k_1%</text>
+<text x="600.0" y="952.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">+5V_AUX</text>
+<text x="668.0" y="952.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">U6_FB</text>
+<line x1="742.0" y1="950.0" x2="762.0" y2="950.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="786.0" y1="950.0" x2="806.0" y2="950.0" stroke="#334155" stroke-width="1.2"/>
+<rect x="762.0" y="945.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="774.0" y="941.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R34 100k_1%</text>
+<text x="740.0" y="952.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">U6_FB</text>
+<text x="808.0" y="952.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="602.0" y1="974.0" x2="622.0" y2="974.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="646.0" y1="974.0" x2="666.0" y2="974.0" stroke="#334155" stroke-width="1.2"/>
+<rect x="622.0" y="969.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="634.0" y="965.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R35 41.2k_1%</text>
+<text x="600.0" y="976.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">U6_RON</text>
+<text x="668.0" y="976.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="742.0" y1="974.0" x2="762.0" y2="974.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="786.0" y1="974.0" x2="806.0" y2="974.0" stroke="#a16207" stroke-width="1.2"/>
+<line x1="771.0" y1="967.0" x2="771.0" y2="981.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="777.0" y1="967.0" x2="777.0" y2="981.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="762.0" y1="974.0" x2="771.0" y2="974.0" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="777.0" y1="974.0" x2="786.0" y2="974.0" stroke="#0f172a" stroke-width="1.2"/>
+<text x="774.0" y="965.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C10 2.2nF_50V</text>
+<text x="740.0" y="976.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">U6_BST</text>
+<text x="808.0" y="976.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#a16207">U6_SW</text>
+<line x1="602.0" y1="998.0" x2="622.0" y2="998.0" stroke="#1d4ed8" stroke-width="1.2"/>
+<line x1="646.0" y1="998.0" x2="666.0" y2="998.0" stroke="#334155" stroke-width="1.2"/>
+<line x1="631.0" y1="991.0" x2="631.0" y2="1005.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="637.0" y1="991.0" x2="637.0" y2="1005.0" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="622.0" y1="998.0" x2="631.0" y2="998.0" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="637.0" y1="998.0" x2="646.0" y2="998.0" stroke="#0f172a" stroke-width="1.2"/>
+<text x="634.0" y="989.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C11 10uF_25V</text>
+<text x="600.0" y="1000.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#1d4ed8">+3V3</text>
+<text x="668.0" y="1000.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<rect x="1108" y="102" width="534" height="670" rx="6" fill="#fff" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="6,3"/>
+<rect x="1116" y="93" width="381" height="18" rx="4" fill="#0f766e"/>
+<text x="1124" y="105.5" font-size="9.2" font-weight="700" fill="#fff">BLOCK F: STM32G0B1CBT6 (GP NON-N), INTERNAL FDCAN/USB/SWD</text>
+<rect x="1272.0" y="132.0" width="176.0" height="320.0" rx="3" fill="#fffdf5" stroke="#1e293b" stroke-width="1.6"/>
+<text x="1360.0" y="127.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">U2: STM32G0B1CBT6</text>
+<text x="1360.0" y="463.0" text-anchor="middle" font-size="8.2" fill="#475569">STM32G0B1CBT6 (LQFP-48_7x7mm_P0.5mm)</text>
+<line x1="1272.0" y1="144.8" x2="1258.0" y2="144.8" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="142.3" text-anchor="end" font-size="7.2" fill="#64748b">1</text>
+<text x="1276.0" y="147.8" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PC13</text>
+<text x="1255.0" y="147.6" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">LED_PV</text>
+<line x1="1272.0" y1="157.6" x2="1258.0" y2="157.6" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="155.1" text-anchor="end" font-size="7.2" fill="#64748b">2</text>
+<text x="1276.0" y="160.6" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PC14</text>
+<text x="1255.0" y="160.4" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">LED_BAT</text>
+<line x1="1272.0" y1="170.4" x2="1258.0" y2="170.4" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="167.9" text-anchor="end" font-size="7.2" fill="#64748b">3</text>
+<text x="1276.0" y="173.4" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PC15</text>
+<text x="1255.0" y="173.2" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">LED_LOAD</text>
+<line x1="1272.0" y1="183.2" x2="1258.0" y2="183.2" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="1269.0" y="180.7" text-anchor="end" font-size="7.2" fill="#64748b">4</text>
+<text x="1276.0" y="186.2" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">VBAT</text>
+<text x="1255.0" y="186.0" text-anchor="end" font-size="7.6" font-weight="600" fill="#1d4ed8">+3V3</text>
+<line x1="1272.0" y1="196.0" x2="1258.0" y2="196.0" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="1269.0" y="193.5" text-anchor="end" font-size="7.2" fill="#64748b">5</text>
+<text x="1276.0" y="199.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">VREF+</text>
+<text x="1255.0" y="198.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#1d4ed8">+3V3_A</text>
+<line x1="1272.0" y1="208.8" x2="1258.0" y2="208.8" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="1269.0" y="206.3" text-anchor="end" font-size="7.2" fill="#64748b">6</text>
+<text x="1276.0" y="211.8" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">VDD/A</text>
+<text x="1255.0" y="211.6" text-anchor="end" font-size="7.6" font-weight="600" fill="#1d4ed8">+3V3</text>
+<line x1="1272.0" y1="221.6" x2="1258.0" y2="221.6" stroke="#334155" stroke-width="1.2"/>
+<text x="1269.0" y="219.1" text-anchor="end" font-size="7.2" fill="#64748b">7</text>
+<text x="1276.0" y="224.6" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">VSS/A</text>
+<text x="1255.0" y="224.4" text-anchor="end" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="1272.0" y1="234.4" x2="1258.0" y2="234.4" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="231.9" text-anchor="end" font-size="7.2" fill="#64748b">8</text>
+<text x="1276.0" y="237.4" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">NRST</text>
+<text x="1255.0" y="237.2" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">NRST</text>
+<line x1="1272.0" y1="247.2" x2="1258.0" y2="247.2" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="244.7" text-anchor="end" font-size="7.2" fill="#64748b">9</text>
+<text x="1276.0" y="250.2" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PF0</text>
+<text x="1255.0" y="250.0" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">RS485_DE</text>
+<line x1="1272.0" y1="260.0" x2="1258.0" y2="260.0" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="257.5" text-anchor="end" font-size="7.2" fill="#64748b">10</text>
+<text x="1276.0" y="263.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PF1</text>
+<text x="1255.0" y="262.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">LOAD_EN_INV</text>
+<line x1="1272.0" y1="272.8" x2="1258.0" y2="272.8" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="270.3" text-anchor="end" font-size="7.2" fill="#64748b">11</text>
+<text x="1276.0" y="275.8" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PA0</text>
+<text x="1255.0" y="275.6" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">ADC_IMON</text>
+<line x1="1272.0" y1="285.6" x2="1258.0" y2="285.6" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="283.1" text-anchor="end" font-size="7.2" fill="#64748b">12</text>
+<text x="1276.0" y="288.6" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PA1</text>
+<text x="1255.0" y="288.4" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">ADC_VBAT</text>
+<line x1="1272.0" y1="298.4" x2="1258.0" y2="298.4" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="295.9" text-anchor="end" font-size="7.2" fill="#64748b">13</text>
+<text x="1276.0" y="301.4" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PA2</text>
+<text x="1255.0" y="301.2" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">RS485_TX</text>
+<line x1="1272.0" y1="311.2" x2="1258.0" y2="311.2" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="308.7" text-anchor="end" font-size="7.2" fill="#64748b">14</text>
+<text x="1276.0" y="314.2" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PA3</text>
+<text x="1255.0" y="314.0" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">RS485_RX</text>
+<line x1="1272.0" y1="324.0" x2="1258.0" y2="324.0" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="321.5" text-anchor="end" font-size="7.2" fill="#64748b">15</text>
+<text x="1276.0" y="327.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PA4</text>
+<text x="1255.0" y="326.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">ADC_VPV</text>
+<line x1="1272.0" y1="336.8" x2="1258.0" y2="336.8" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="334.3" text-anchor="end" font-size="7.2" fill="#64748b">16</text>
+<text x="1276.0" y="339.8" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PA5</text>
+<text x="1255.0" y="339.6" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">ADC_NTC_BAT</text>
+<line x1="1272.0" y1="349.6" x2="1258.0" y2="349.6" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="347.1" text-anchor="end" font-size="7.2" fill="#64748b">17</text>
+<text x="1276.0" y="352.6" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PA6</text>
+<text x="1255.0" y="352.4" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">ADC_NTC_PCB</text>
+<line x1="1272.0" y1="362.4" x2="1258.0" y2="362.4" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="359.9" text-anchor="end" font-size="7.2" fill="#64748b">18</text>
+<text x="1276.0" y="365.4" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PA7</text>
+<text x="1255.0" y="365.2" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">LOAD_FLT_I</text>
+<line x1="1272.0" y1="375.2" x2="1258.0" y2="375.2" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="372.7" text-anchor="end" font-size="7.2" fill="#64748b">19</text>
+<text x="1276.0" y="378.2" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PB0</text>
+<text x="1255.0" y="378.0" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">INA1_ALERT</text>
+<line x1="1272.0" y1="388.0" x2="1258.0" y2="388.0" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="385.5" text-anchor="end" font-size="7.2" fill="#64748b">20</text>
+<text x="1276.0" y="391.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PB1</text>
+<text x="1255.0" y="390.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">INA2_ALERT</text>
+<line x1="1272.0" y1="400.8" x2="1258.0" y2="400.8" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="398.3" text-anchor="end" font-size="7.2" fill="#64748b">21</text>
+<text x="1276.0" y="403.8" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PB2</text>
+<text x="1255.0" y="403.6" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">PG_12V</text>
+<line x1="1272.0" y1="413.6" x2="1258.0" y2="413.6" stroke="#374151" stroke-width="1.2"/>
+<text x="1269.0" y="411.1" text-anchor="end" font-size="7.2" fill="#64748b">22</text>
+<text x="1276.0" y="416.6" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PB10</text>
+<text x="1255.0" y="416.4" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">PG_5V</text>
+<line x1="1272.0" y1="426.4" x2="1258.0" y2="426.4" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1269.0" y="423.9" text-anchor="end" font-size="7.2" fill="#64748b">23</text>
+<text x="1276.0" y="429.4" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PB11</text>
+<text x="1255.0" y="429.2" text-anchor="end" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="1272.0" y1="439.2" x2="1258.0" y2="439.2" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1269.0" y="436.7" text-anchor="end" font-size="7.2" fill="#64748b">24</text>
+<text x="1276.0" y="442.2" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">PB12</text>
+<text x="1255.0" y="442.0" text-anchor="end" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="1448.0" y1="144.8" x2="1462.0" y2="144.8" stroke="#374151" stroke-width="1.2"/>
+<text x="1451.0" y="142.3" text-anchor="start" font-size="7.2" fill="#64748b">25</text>
+<text x="1444.0" y="147.8" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PB13</text>
+<text x="1465.0" y="147.6" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">PWM_LI</text>
+<line x1="1448.0" y1="157.6" x2="1462.0" y2="157.6" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1451.0" y="155.1" text-anchor="start" font-size="7.2" fill="#64748b">26</text>
+<text x="1444.0" y="160.6" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PB14</text>
+<text x="1465.0" y="160.4" text-anchor="start" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="1448.0" y1="170.4" x2="1462.0" y2="170.4" stroke="#374151" stroke-width="1.2"/>
+<text x="1451.0" y="167.9" text-anchor="start" font-size="7.2" fill="#64748b">27</text>
+<text x="1444.0" y="173.4" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PB15</text>
+<text x="1465.0" y="173.2" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">LOAD_FLT_T</text>
+<line x1="1448.0" y1="183.2" x2="1462.0" y2="183.2" stroke="#374151" stroke-width="1.2"/>
+<text x="1451.0" y="180.7" text-anchor="start" font-size="7.2" fill="#64748b">28</text>
+<text x="1444.0" y="186.2" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PA8</text>
+<text x="1465.0" y="186.0" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">PWM_HI</text>
+<line x1="1448.0" y1="196.0" x2="1462.0" y2="196.0" stroke="#374151" stroke-width="1.2"/>
+<text x="1451.0" y="193.5" text-anchor="start" font-size="7.2" fill="#64748b">29</text>
+<text x="1444.0" y="199.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PA9/TX</text>
+<text x="1465.0" y="198.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">UART1_TX</text>
+<line x1="1448.0" y1="208.8" x2="1462.0" y2="208.8" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1451.0" y="206.3" text-anchor="start" font-size="7.2" fill="#64748b">30</text>
+<text x="1444.0" y="211.8" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PC6</text>
+<text x="1465.0" y="211.6" text-anchor="start" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="1448.0" y1="221.6" x2="1462.0" y2="221.6" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1451.0" y="219.1" text-anchor="start" font-size="7.2" fill="#64748b">31</text>
+<text x="1444.0" y="224.6" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PC7</text>
+<text x="1465.0" y="224.4" text-anchor="start" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="1448.0" y1="234.4" x2="1462.0" y2="234.4" stroke="#374151" stroke-width="1.2"/>
+<text x="1451.0" y="231.9" text-anchor="start" font-size="7.2" fill="#64748b">32</text>
+<text x="1444.0" y="237.4" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PA10/RX</text>
+<text x="1465.0" y="237.2" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">UART1_RX</text>
+<line x1="1448.0" y1="247.2" x2="1462.0" y2="247.2" stroke="#374151" stroke-width="1.2"/>
+<text x="1451.0" y="244.7" text-anchor="start" font-size="7.2" fill="#64748b">33</text>
+<text x="1444.0" y="250.2" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PA11</text>
+<text x="1465.0" y="250.0" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">USB_DM</text>
+<line x1="1448.0" y1="260.0" x2="1462.0" y2="260.0" stroke="#374151" stroke-width="1.2"/>
+<text x="1451.0" y="257.5" text-anchor="start" font-size="7.2" fill="#64748b">34</text>
+<text x="1444.0" y="263.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PA12</text>
+<text x="1465.0" y="262.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">USB_DP</text>
+<line x1="1448.0" y1="272.8" x2="1462.0" y2="272.8" stroke="#a16207" stroke-width="1.2"/>
+<text x="1451.0" y="270.3" text-anchor="start" font-size="7.2" fill="#64748b">35</text>
+<text x="1444.0" y="275.8" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PA13/DIO</text>
+<text x="1465.0" y="275.6" text-anchor="start" font-size="7.6" font-weight="600" fill="#a16207">SWDIO</text>
+<line x1="1448.0" y1="285.6" x2="1462.0" y2="285.6" stroke="#a16207" stroke-width="1.2"/>
+<text x="1451.0" y="283.1" text-anchor="start" font-size="7.2" fill="#64748b">36</text>
+<text x="1444.0" y="288.6" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PA14/CLK</text>
+<text x="1465.0" y="288.4" text-anchor="start" font-size="7.6" font-weight="600" fill="#a16207">SWCLK_BOOT0</text>
+<line x1="1448.0" y1="298.4" x2="1462.0" y2="298.4" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1451.0" y="295.9" text-anchor="start" font-size="7.2" fill="#64748b">37</text>
+<text x="1444.0" y="301.4" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PA15</text>
+<text x="1465.0" y="301.2" text-anchor="start" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="1448.0" y1="311.2" x2="1462.0" y2="311.2" stroke="#7e22ce" stroke-width="1.2"/>
+<text x="1451.0" y="308.7" text-anchor="start" font-size="7.2" fill="#64748b">38</text>
+<text x="1444.0" y="314.2" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PD0/CRX</text>
+<text x="1465.0" y="314.0" text-anchor="start" font-size="7.6" font-weight="600" fill="#7e22ce">FDCAN1_RX</text>
+<line x1="1448.0" y1="324.0" x2="1462.0" y2="324.0" stroke="#7e22ce" stroke-width="1.2"/>
+<text x="1451.0" y="321.5" text-anchor="start" font-size="7.2" fill="#64748b">39</text>
+<text x="1444.0" y="327.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PD1/CTX</text>
+<text x="1465.0" y="326.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#7e22ce">FDCAN1_TX</text>
+<line x1="1448.0" y1="336.8" x2="1462.0" y2="336.8" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1451.0" y="334.3" text-anchor="start" font-size="7.2" fill="#64748b">40</text>
+<text x="1444.0" y="339.8" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PD2</text>
+<text x="1465.0" y="339.6" text-anchor="start" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="1448.0" y1="349.6" x2="1462.0" y2="349.6" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1451.0" y="347.1" text-anchor="start" font-size="7.2" fill="#64748b">41</text>
+<text x="1444.0" y="352.6" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PD3</text>
+<text x="1465.0" y="352.4" text-anchor="start" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="1448.0" y1="362.4" x2="1462.0" y2="362.4" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1451.0" y="359.9" text-anchor="start" font-size="7.2" fill="#64748b">42</text>
+<text x="1444.0" y="365.4" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PB3</text>
+<text x="1465.0" y="365.2" text-anchor="start" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="1448.0" y1="375.2" x2="1462.0" y2="375.2" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1451.0" y="372.7" text-anchor="start" font-size="7.2" fill="#64748b">43</text>
+<text x="1444.0" y="378.2" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PB4</text>
+<text x="1465.0" y="378.0" text-anchor="start" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="1448.0" y1="388.0" x2="1462.0" y2="388.0" stroke="#374151" stroke-width="1.2"/>
+<text x="1451.0" y="385.5" text-anchor="start" font-size="7.2" fill="#64748b">44</text>
+<text x="1444.0" y="391.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PB5</text>
+<text x="1465.0" y="390.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">LED_ALERT</text>
+<line x1="1448.0" y1="400.8" x2="1462.0" y2="400.8" stroke="#0f766e" stroke-width="1.2"/>
+<text x="1451.0" y="398.3" text-anchor="start" font-size="7.2" fill="#64748b">45</text>
+<text x="1444.0" y="403.8" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PB6/SCL</text>
+<text x="1465.0" y="403.6" text-anchor="start" font-size="7.6" font-weight="600" fill="#0f766e">I2C1_SCL</text>
+<line x1="1448.0" y1="413.6" x2="1462.0" y2="413.6" stroke="#0f766e" stroke-width="1.2"/>
+<text x="1451.0" y="411.1" text-anchor="start" font-size="7.2" fill="#64748b">46</text>
+<text x="1444.0" y="416.6" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PB7/SDA</text>
+<text x="1465.0" y="416.4" text-anchor="start" font-size="7.6" font-weight="600" fill="#0f766e">I2C1_SDA</text>
+<line x1="1448.0" y1="426.4" x2="1462.0" y2="426.4" stroke="#374151" stroke-width="1.2"/>
+<text x="1451.0" y="423.9" text-anchor="start" font-size="7.2" fill="#64748b">47</text>
+<text x="1444.0" y="429.4" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PB8</text>
+<text x="1465.0" y="429.2" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">LED_ALARM</text>
+<line x1="1448.0" y1="439.2" x2="1462.0" y2="439.2" stroke="#374151" stroke-width="1.2"/>
+<text x="1451.0" y="436.7" text-anchor="start" font-size="7.2" fill="#64748b">48</text>
+<text x="1444.0" y="442.2" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">PB9</text>
+<text x="1465.0" y="442.0" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">LED_FAULT</text>
+<rect x="1185.0" y="480.0" width="108.0" height="64.0" rx="3" fill="#fffdf5" stroke="#1e293b" stroke-width="1.6"/>
+<text x="1239.0" y="475.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">U13: TCAN332GDR</text>
+<text x="1239.0" y="555.0" text-anchor="middle" font-size="8.2" fill="#475569">TCAN332GDR (SOIC-8_P1.27mm)</text>
+<line x1="1185.0" y1="492.8" x2="1171.0" y2="492.8" stroke="#7e22ce" stroke-width="1.2"/>
+<text x="1182.0" y="490.3" text-anchor="end" font-size="7.2" fill="#64748b">1</text>
+<text x="1189.0" y="495.8" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">RO</text>
+<text x="1168.0" y="495.6" text-anchor="end" font-size="7.6" font-weight="600" fill="#7e22ce">FDCAN1_TX</text>
+<line x1="1185.0" y1="505.6" x2="1171.0" y2="505.6" stroke="#334155" stroke-width="1.2"/>
+<text x="1182.0" y="503.1" text-anchor="end" font-size="7.2" fill="#64748b">2</text>
+<text x="1189.0" y="508.6" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">~RE</text>
+<text x="1168.0" y="508.4" text-anchor="end" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="1185.0" y1="518.4" x2="1171.0" y2="518.4" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="1182.0" y="515.9" text-anchor="end" font-size="7.2" fill="#64748b">3</text>
+<text x="1189.0" y="521.4" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">DE</text>
+<text x="1168.0" y="521.2" text-anchor="end" font-size="7.6" font-weight="600" fill="#1d4ed8">+3V3</text>
+<line x1="1185.0" y1="531.2" x2="1171.0" y2="531.2" stroke="#7e22ce" stroke-width="1.2"/>
+<text x="1182.0" y="528.7" text-anchor="end" font-size="7.2" fill="#64748b">4</text>
+<text x="1189.0" y="534.2" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">DI</text>
+<text x="1168.0" y="534.0" text-anchor="end" font-size="7.6" font-weight="600" fill="#7e22ce">FDCAN1_RX</text>
+<line x1="1293.0" y1="492.8" x2="1307.0" y2="492.8" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1296.0" y="490.3" text-anchor="start" font-size="7.2" fill="#64748b">5</text>
+<text x="1289.0" y="495.8" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">GND</text>
+<text x="1310.0" y="495.6" text-anchor="start" font-size="6.8" fill="#94a3b8">NC</text>
+<line x1="1293.0" y1="505.6" x2="1307.0" y2="505.6" stroke="#7e22ce" stroke-width="1.2"/>
+<text x="1296.0" y="503.1" text-anchor="start" font-size="7.2" fill="#64748b">6</text>
+<text x="1289.0" y="508.6" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">A</text>
+<text x="1310.0" y="508.4" text-anchor="start" font-size="7.6" font-weight="600" fill="#7e22ce">CANL</text>
+<line x1="1293.0" y1="518.4" x2="1307.0" y2="518.4" stroke="#7e22ce" stroke-width="1.2"/>
+<text x="1296.0" y="515.9" text-anchor="start" font-size="7.2" fill="#64748b">7</text>
+<text x="1289.0" y="521.4" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">B</text>
+<text x="1310.0" y="521.2" text-anchor="start" font-size="7.6" font-weight="600" fill="#7e22ce">CANH</text>
+<line x1="1293.0" y1="531.2" x2="1307.0" y2="531.2" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="1296.0" y="528.7" text-anchor="start" font-size="7.2" fill="#64748b">8</text>
+<text x="1289.0" y="534.2" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">VCC</text>
+<text x="1310.0" y="534.0" text-anchor="start" font-size="6.8" fill="#94a3b8">NC</text>
+<rect x="1445.0" y="480.0" width="96.0" height="51.2" rx="3" fill="#fffdf5" stroke="#1e293b" stroke-width="1.6"/>
+<text x="1493.0" y="475.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">U11: USBLC6-2SC6</text>
+<text x="1493.0" y="542.2" text-anchor="middle" font-size="8.2" fill="#475569">USBLC6-2SC6 (SOT-23-6)</text>
+<line x1="1445.0" y1="492.8" x2="1431.0" y2="492.8" stroke="#374151" stroke-width="1.2"/>
+<text x="1442.0" y="490.3" text-anchor="end" font-size="7.2" fill="#64748b">1</text>
+<text x="1449.0" y="495.8" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">I/O1</text>
+<text x="1428.0" y="495.6" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">USB_DP</text>
+<line x1="1445.0" y1="505.6" x2="1431.0" y2="505.6" stroke="#334155" stroke-width="1.2"/>
+<text x="1442.0" y="503.1" text-anchor="end" font-size="7.2" fill="#64748b">2</text>
+<text x="1449.0" y="508.6" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">GND</text>
+<text x="1428.0" y="508.4" text-anchor="end" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="1445.0" y1="518.4" x2="1431.0" y2="518.4" stroke="#374151" stroke-width="1.2"/>
+<text x="1442.0" y="515.9" text-anchor="end" font-size="7.2" fill="#64748b">3</text>
+<text x="1449.0" y="521.4" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">I/O2</text>
+<text x="1428.0" y="521.2" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">USB_DM</text>
+<line x1="1541.0" y1="492.8" x2="1555.0" y2="492.8" stroke="#374151" stroke-width="1.2"/>
+<text x="1544.0" y="490.3" text-anchor="start" font-size="7.2" fill="#64748b">4</text>
+<text x="1537.0" y="495.8" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">I/O2</text>
+<text x="1558.0" y="495.6" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">USB_DM_R</text>
+<line x1="1541.0" y1="505.6" x2="1555.0" y2="505.6" stroke="#374151" stroke-width="1.2"/>
+<text x="1544.0" y="503.1" text-anchor="start" font-size="7.2" fill="#64748b">5</text>
+<text x="1537.0" y="508.6" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">VBUS</text>
+<text x="1558.0" y="508.4" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">VBUS_5V</text>
+<line x1="1541.0" y1="518.4" x2="1555.0" y2="518.4" stroke="#374151" stroke-width="1.2"/>
+<text x="1544.0" y="515.9" text-anchor="start" font-size="7.2" fill="#64748b">6</text>
+<text x="1537.0" y="521.4" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">I/O1</text>
+<text x="1558.0" y="521.2" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">USB_DP_R</text>
+<rect x="1124" y="595" width="72" height="48" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/>
+<text x="1160.0" y="591.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">J6 CAN_INT_3P</text>
+<line x1="1196" y1="607" x2="1206" y2="607" stroke="#7e22ce" stroke-width="1.1"/>
+<text x="1193" y="609.6" text-anchor="end" font-size="6.8" fill="#0f172a">1</text>
+<text x="1208" y="609.6" font-size="6.8" font-weight="600" fill="#7e22ce">CANH</text>
+<line x1="1196" y1="619" x2="1206" y2="619" stroke="#7e22ce" stroke-width="1.1"/>
+<text x="1193" y="621.6" text-anchor="end" font-size="6.8" fill="#0f172a">2</text>
+<text x="1208" y="621.6" font-size="6.8" font-weight="600" fill="#7e22ce">CANL</text>
+<line x1="1196" y1="631" x2="1206" y2="631" stroke="#334155" stroke-width="1.1"/>
+<text x="1193" y="633.6" text-anchor="end" font-size="6.8" fill="#0f172a">3</text>
+<text x="1208" y="633.6" font-size="6.8" font-weight="600" fill="#334155">GND</text>
+<rect x="1264" y="595" width="72" height="72" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/>
+<text x="1300.0" y="591.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">J4 SWD_INT_5P</text>
+<line x1="1336" y1="607" x2="1346" y2="607" stroke="#1d4ed8" stroke-width="1.1"/>
+<text x="1333" y="609.6" text-anchor="end" font-size="6.8" fill="#0f172a">1</text>
+<text x="1348" y="609.6" font-size="6.8" font-weight="600" fill="#1d4ed8">+3V3</text>
+<line x1="1336" y1="619" x2="1346" y2="619" stroke="#a16207" stroke-width="1.1"/>
+<text x="1333" y="621.6" text-anchor="end" font-size="6.8" fill="#0f172a">2</text>
+<text x="1348" y="621.6" font-size="6.8" font-weight="600" fill="#a16207">SWDIO</text>
+<line x1="1336" y1="631" x2="1346" y2="631" stroke="#334155" stroke-width="1.1"/>
+<text x="1333" y="633.6" text-anchor="end" font-size="6.8" fill="#0f172a">3</text>
+<text x="1348" y="633.6" font-size="6.8" font-weight="600" fill="#334155">GND</text>
+<line x1="1336" y1="643" x2="1346" y2="643" stroke="#a16207" stroke-width="1.1"/>
+<text x="1333" y="645.6" text-anchor="end" font-size="6.8" fill="#0f172a">4</text>
+<text x="1348" y="645.6" font-size="6.8" font-weight="600" fill="#a16207">SWCLK_BOOT0</text>
+<line x1="1336" y1="655" x2="1346" y2="655" stroke="#374151" stroke-width="1.1"/>
+<text x="1333" y="657.6" text-anchor="end" font-size="6.8" fill="#0f172a">5</text>
+<text x="1348" y="657.6" font-size="6.8" font-weight="600" fill="#374151">NRST</text>
+<rect x="1396" y="595" width="72" height="48" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/>
+<text x="1432.0" y="591.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">J5 UART1_DBG_3P</text>
+<line x1="1468" y1="607" x2="1478" y2="607" stroke="#374151" stroke-width="1.1"/>
+<text x="1465" y="609.6" text-anchor="end" font-size="6.8" fill="#0f172a">1</text>
+<text x="1480" y="609.6" font-size="6.8" font-weight="600" fill="#374151">UART1_TX</text>
+<line x1="1468" y1="619" x2="1478" y2="619" stroke="#374151" stroke-width="1.1"/>
+<text x="1465" y="621.6" text-anchor="end" font-size="6.8" fill="#0f172a">2</text>
+<text x="1480" y="621.6" font-size="6.8" font-weight="600" fill="#374151">UART1_RX</text>
+<line x1="1468" y1="631" x2="1478" y2="631" stroke="#334155" stroke-width="1.1"/>
+<text x="1465" y="633.6" text-anchor="end" font-size="6.8" fill="#0f172a">3</text>
+<text x="1480" y="633.6" font-size="6.8" font-weight="600" fill="#334155">GND</text>
+<rect x="1502" y="588" width="72" height="161.0" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/>
+<text x="1538.0" y="584.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">J10 USB-C_INT</text>
+<line x1="1574" y1="599.5" x2="1584" y2="599.5" stroke="#334155" stroke-width="1.1"/>
+<text x="1571" y="602.1" text-anchor="end" font-size="6.8" fill="#0f172a">A1</text>
+<text x="1586" y="602.1" font-size="6.8" font-weight="600" fill="#334155">GND</text>
+<line x1="1574" y1="611.0" x2="1584" y2="611.0" stroke="#374151" stroke-width="1.1"/>
+<text x="1571" y="613.6" text-anchor="end" font-size="6.8" fill="#0f172a">A4</text>
+<text x="1586" y="613.6" font-size="6.8" font-weight="600" fill="#374151">VBUS_5V</text>
+<line x1="1574" y1="622.5" x2="1584" y2="622.5" stroke="#374151" stroke-width="1.1"/>
+<text x="1571" y="625.1" text-anchor="end" font-size="6.8" fill="#0f172a">A5</text>
+<text x="1586" y="625.1" font-size="6.8" font-weight="600" fill="#374151">USB_CC1</text>
+<line x1="1574" y1="634.0" x2="1584" y2="634.0" stroke="#374151" stroke-width="1.1"/>
+<text x="1571" y="636.6" text-anchor="end" font-size="6.8" fill="#0f172a">A6</text>
+<text x="1586" y="636.6" font-size="6.8" font-weight="600" fill="#374151">USB_DP_R</text>
+<line x1="1574" y1="645.5" x2="1584" y2="645.5" stroke="#374151" stroke-width="1.1"/>
+<text x="1571" y="648.1" text-anchor="end" font-size="6.8" fill="#0f172a">A7</text>
+<text x="1586" y="648.1" font-size="6.8" font-weight="600" fill="#374151">USB_DM_R</text>
+<line x1="1574" y1="657.0" x2="1584" y2="657.0" stroke="#374151" stroke-width="1.1"/>
+<text x="1571" y="659.6" text-anchor="end" font-size="6.8" fill="#0f172a">A8</text>
+<text x="1586" y="659.6" font-size="6.8" font-weight="600" fill="#374151">NC</text>
+<line x1="1574" y1="668.5" x2="1584" y2="668.5" stroke="#374151" stroke-width="1.1"/>
+<text x="1571" y="671.1" text-anchor="end" font-size="6.8" fill="#0f172a">B5</text>
+<text x="1586" y="671.1" font-size="6.8" font-weight="600" fill="#374151">USB_CC2</text>
+<line x1="1574" y1="680.0" x2="1584" y2="680.0" stroke="#374151" stroke-width="1.1"/>
+<text x="1571" y="682.6" text-anchor="end" font-size="6.8" fill="#0f172a">B4</text>
+<text x="1586" y="682.6" font-size="6.8" font-weight="600" fill="#374151">VBUS_5V</text>
+<line x1="1574" y1="691.5" x2="1584" y2="691.5" stroke="#334155" stroke-width="1.1"/>
+<text x="1571" y="694.1" text-anchor="end" font-size="6.8" fill="#0f172a">B1</text>
+<text x="1586" y="694.1" font-size="6.8" font-weight="600" fill="#334155">GND</text>
+<line x1="1574" y1="703.0" x2="1584" y2="703.0" stroke="#334155" stroke-width="1.1"/>
+<text x="1571" y="705.6" text-anchor="end" font-size="6.8" fill="#0f172a">S1</text>
+<text x="1586" y="705.6" font-size="6.8" font-weight="600" fill="#334155">GND</text>
+<line x1="1574" y1="714.5" x2="1584" y2="714.5" stroke="#334155" stroke-width="1.1"/>
+<text x="1571" y="717.1" text-anchor="end" font-size="6.8" fill="#0f172a">S2</text>
+<text x="1586" y="717.1" font-size="6.8" font-weight="600" fill="#334155">GND</text>
+<line x1="1574" y1="726.0" x2="1584" y2="726.0" stroke="#334155" stroke-width="1.1"/>
+<text x="1571" y="728.6" text-anchor="end" font-size="6.8" fill="#0f172a">S3</text>
+<text x="1586" y="728.6" font-size="6.8" font-weight="600" fill="#334155">GND</text>
+<line x1="1574" y1="737.5" x2="1584" y2="737.5" stroke="#334155" stroke-width="1.1"/>
+<text x="1571" y="740.1" text-anchor="end" font-size="6.8" fill="#0f172a">S4</text>
+<text x="1586" y="740.1" font-size="6.8" font-weight="600" fill="#334155">GND</text>
+<line x1="1168.0" y1="672.0" x2="1188.0" y2="672.0" stroke="#1d4ed8" stroke-width="1.2"/>
+<line x1="1212.0" y1="672.0" x2="1232.0" y2="672.0" stroke="#0f766e" stroke-width="1.2"/>
+<rect x="1188.0" y="667.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1200.0" y="663.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R36 4.7k</text>
+<text x="1166.0" y="674.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#1d4ed8">+3V3</text>
+<text x="1234.0" y="674.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#0f766e">I2C1_SCL</text>
+<line x1="1290.0" y1="672.0" x2="1310.0" y2="672.0" stroke="#1d4ed8" stroke-width="1.2"/>
+<line x1="1334.0" y1="672.0" x2="1354.0" y2="672.0" stroke="#0f766e" stroke-width="1.2"/>
+<rect x="1310.0" y="667.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1322.0" y="663.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R37 4.7k</text>
+<text x="1288.0" y="674.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#1d4ed8">+3V3</text>
+<text x="1356.0" y="674.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#0f766e">I2C1_SDA</text>
+<line x1="1412.0" y1="672.0" x2="1432.0" y2="672.0" stroke="#c2410c" stroke-width="1.2"/>
+<line x1="1456.0" y1="672.0" x2="1476.0" y2="672.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="1432.0" y="667.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1444.0" y="663.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R38 100k_1%</text>
+<text x="1410.0" y="674.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#c2410c">VBAT_BUS</text>
+<text x="1478.0" y="674.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">ADC_VBAT</text>
+<line x1="1534.0" y1="672.0" x2="1554.0" y2="672.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="1578.0" y1="672.0" x2="1598.0" y2="672.0" stroke="#334155" stroke-width="1.2"/>
+<rect x="1554.0" y="667.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1566.0" y="663.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R39 10k_1%</text>
+<text x="1532.0" y="674.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">ADC_VBAT</text>
+<text x="1600.0" y="674.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1168.0" y1="684.2" x2="1188.0" y2="684.2" stroke="#b91c1c" stroke-width="1.2"/>
+<line x1="1212.0" y1="684.2" x2="1232.0" y2="684.2" stroke="#374151" stroke-width="1.2"/>
+<rect x="1188.0" y="680.0" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1200.0" y="675.7" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R40 220k_1%</text>
+<text x="1166.0" y="686.8" text-anchor="end" font-size="7.1" font-weight="600" fill="#b91c1c">VAC_BUS</text>
+<text x="1234.0" y="686.8" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">ADC_VPV</text>
+<line x1="1290.0" y1="684.2" x2="1310.0" y2="684.2" stroke="#374151" stroke-width="1.2"/>
+<line x1="1334.0" y1="684.2" x2="1354.0" y2="684.2" stroke="#334155" stroke-width="1.2"/>
+<rect x="1310.0" y="680.0" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1322.0" y="675.7" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R41 10k_1%</text>
+<text x="1288.0" y="686.8" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">ADC_VPV</text>
+<text x="1356.0" y="686.8" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1412.0" y1="684.2" x2="1432.0" y2="684.2" stroke="#374151" stroke-width="1.2"/>
+<line x1="1456.0" y1="684.2" x2="1476.0" y2="684.2" stroke="#334155" stroke-width="1.2"/>
+<rect x="1432.0" y="680.0" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1444.0" y="675.7" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R42 5.1k_1%</text>
+<text x="1410.0" y="686.8" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">USB_CC1</text>
+<text x="1478.0" y="686.8" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1534.0" y1="684.2" x2="1554.0" y2="684.2" stroke="#374151" stroke-width="1.2"/>
+<line x1="1578.0" y1="684.2" x2="1598.0" y2="684.2" stroke="#334155" stroke-width="1.2"/>
+<rect x="1554.0" y="680.0" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1566.0" y="675.7" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R43 5.1k_1%</text>
+<text x="1532.0" y="686.8" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">USB_CC2</text>
+<text x="1600.0" y="686.8" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1168.0" y1="696.4" x2="1188.0" y2="696.4" stroke="#1d4ed8" stroke-width="1.2"/>
+<line x1="1212.0" y1="696.4" x2="1232.0" y2="696.4" stroke="#374151" stroke-width="1.2"/>
+<rect x="1188.0" y="692.2" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1200.0" y="687.9" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R44 10k_1%</text>
+<text x="1166.0" y="699.0" text-anchor="end" font-size="7.1" font-weight="600" fill="#1d4ed8">+3V3</text>
+<text x="1234.0" y="699.0" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">ADC_NTC_BAT</text>
+<line x1="1290.0" y1="696.4" x2="1310.0" y2="696.4" stroke="#1d4ed8" stroke-width="1.2"/>
+<line x1="1334.0" y1="696.4" x2="1354.0" y2="696.4" stroke="#374151" stroke-width="1.2"/>
+<rect x="1310.0" y="692.2" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1322.0" y="687.9" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R45 10k_1%</text>
+<text x="1288.0" y="699.0" text-anchor="end" font-size="7.1" font-weight="600" fill="#1d4ed8">+3V3</text>
+<text x="1356.0" y="699.0" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">ADC_NTC_PCB</text>
+<line x1="1412.0" y1="696.4" x2="1432.0" y2="696.4" stroke="#374151" stroke-width="1.2"/>
+<line x1="1456.0" y1="696.4" x2="1476.0" y2="696.4" stroke="#334155" stroke-width="1.2"/>
+<rect x="1432.0" y="692.2" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="1435.0" y1="703.4" x2="1453.0" y2="689.4" stroke="#dc2626" stroke-width="1.1"/>
+<text x="1444.0" y="687.9" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">TH2 10k_NTC</text>
+<text x="1410.0" y="699.0" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">ADC_NTC_PCB</text>
+<text x="1478.0" y="699.0" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1534.0" y1="696.4" x2="1554.0" y2="696.4" stroke="#1d4ed8" stroke-width="1.2"/>
+<line x1="1578.0" y1="696.4" x2="1598.0" y2="696.4" stroke="#334155" stroke-width="1.2"/>
+<line x1="1563.0" y1="689.4" x2="1563.0" y2="703.4" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="1569.0" y1="689.4" x2="1569.0" y2="703.4" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="1554.0" y1="696.4" x2="1563.0" y2="696.4" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="1569.0" y1="696.4" x2="1578.0" y2="696.4" stroke="#0f172a" stroke-width="1.2"/>
+<text x="1566.0" y="687.9" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C12 100nF</text>
+<text x="1532.0" y="699.0" text-anchor="end" font-size="7.1" font-weight="600" fill="#1d4ed8">+3V3</text>
+<text x="1600.0" y="699.0" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1168.0" y1="708.6" x2="1188.0" y2="708.6" stroke="#1d4ed8" stroke-width="1.2"/>
+<line x1="1212.0" y1="708.6" x2="1232.0" y2="708.6" stroke="#334155" stroke-width="1.2"/>
+<line x1="1197.0" y1="701.6" x2="1197.0" y2="715.6" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="1203.0" y1="701.6" x2="1203.0" y2="715.6" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="1188.0" y1="708.6" x2="1197.0" y2="708.6" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="1203.0" y1="708.6" x2="1212.0" y2="708.6" stroke="#0f172a" stroke-width="1.2"/>
+<text x="1200.0" y="700.1" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C13 100nF</text>
+<text x="1166.0" y="711.2" text-anchor="end" font-size="7.1" font-weight="600" fill="#1d4ed8">+3V3</text>
+<text x="1234.0" y="711.2" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1290.0" y1="708.6" x2="1310.0" y2="708.6" stroke="#1d4ed8" stroke-width="1.2"/>
+<line x1="1334.0" y1="708.6" x2="1354.0" y2="708.6" stroke="#1d4ed8" stroke-width="1.2"/>
+<rect x="1310.0" y="704.6" width="24" height="8" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.2"/>
+<text x="1322.0" y="700.1" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">FB1 600R</text>
+<text x="1288.0" y="711.2" text-anchor="end" font-size="7.1" font-weight="600" fill="#1d4ed8">+3V3</text>
+<text x="1356.0" y="711.2" text-anchor="start" font-size="7.1" font-weight="600" fill="#1d4ed8">+3V3_A</text>
+<line x1="1412.0" y1="708.6" x2="1432.0" y2="708.6" stroke="#1d4ed8" stroke-width="1.2"/>
+<line x1="1456.0" y1="708.6" x2="1476.0" y2="708.6" stroke="#334155" stroke-width="1.2"/>
+<line x1="1441.0" y1="701.6" x2="1441.0" y2="715.6" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="1447.0" y1="701.6" x2="1447.0" y2="715.6" stroke="#0f172a" stroke-width="1.8"/>
+<line x1="1432.0" y1="708.6" x2="1441.0" y2="708.6" stroke="#0f172a" stroke-width="1.2"/>
+<line x1="1447.0" y1="708.6" x2="1456.0" y2="708.6" stroke="#0f172a" stroke-width="1.2"/>
+<text x="1444.0" y="700.1" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">C14 100nF</text>
+<text x="1410.0" y="711.2" text-anchor="end" font-size="7.1" font-weight="600" fill="#1d4ed8">+3V3_A</text>
+<text x="1478.0" y="711.2" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1534.0" y1="708.6" x2="1554.0" y2="708.6" stroke="#1d4ed8" stroke-width="1.2"/>
+<line x1="1578.0" y1="708.6" x2="1598.0" y2="708.6" stroke="#374151" stroke-width="1.2"/>
+<rect x="1554.0" y="704.4" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1566.0" y="700.1" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R46 10k</text>
+<text x="1532.0" y="711.2" text-anchor="end" font-size="7.1" font-weight="600" fill="#1d4ed8">+3V3</text>
+<text x="1600.0" y="711.2" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">NRST</text>
+<line x1="1168.0" y1="720.8" x2="1188.0" y2="720.8" stroke="#7e22ce" stroke-width="1.2"/>
+<line x1="1212.0" y1="720.8" x2="1232.0" y2="720.8" stroke="#7e22ce" stroke-width="1.2"/>
+<rect x="1188.0" y="716.6" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1200.0" y="712.3" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R47 120R</text>
+<text x="1166.0" y="723.4" text-anchor="end" font-size="7.1" font-weight="600" fill="#7e22ce">CANH</text>
+<text x="1234.0" y="723.4" text-anchor="start" font-size="7.1" font-weight="600" fill="#7e22ce">CANL</text>
+<line x1="1290.0" y1="720.8" x2="1310.0" y2="720.8" stroke="#374151" stroke-width="1.2"/>
+<line x1="1334.0" y1="720.8" x2="1354.0" y2="720.8" stroke="#374151" stroke-width="1.2"/>
+<rect x="1310.0" y="716.6" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1322.0" y="712.3" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R50 1k</text>
+<text x="1288.0" y="723.4" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">LED_PV</text>
+<text x="1356.0" y="723.4" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">LED_PV_A</text>
+<line x1="1412.0" y1="720.8" x2="1432.0" y2="720.8" stroke="#374151" stroke-width="1.2"/>
+<line x1="1456.0" y1="720.8" x2="1476.0" y2="720.8" stroke="#334155" stroke-width="1.2"/>
+<polygon points="1450.0,714.3 1450.0,727.3 1438.0,720.8" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="1438.0" y1="714.3" x2="1438.0" y2="727.3" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M 1441.0 712.8 L 1437.0 707.8 M 1446.0 712.8 L 1442.0 707.8" stroke="#16a34a" stroke-width="1.1"/>
+<text x="1444.0" y="712.3" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">LED1 GREEN</text>
+<text x="1410.0" y="723.4" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">LED_PV_A</text>
+<text x="1478.0" y="723.4" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1534.0" y1="720.8" x2="1554.0" y2="720.8" stroke="#374151" stroke-width="1.2"/>
+<line x1="1578.0" y1="720.8" x2="1598.0" y2="720.8" stroke="#374151" stroke-width="1.2"/>
+<rect x="1554.0" y="716.6" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1566.0" y="712.3" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R51 1k</text>
+<text x="1532.0" y="723.4" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">LED_BAT</text>
+<text x="1600.0" y="723.4" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">LED_BAT_A</text>
+<line x1="1168.0" y1="733.0" x2="1188.0" y2="733.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="1212.0" y1="733.0" x2="1232.0" y2="733.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="1206.0,726.5 1206.0,739.5 1194.0,733.0" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="1194.0" y1="726.5" x2="1194.0" y2="739.5" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M 1197.0 725.0 L 1193.0 720.0 M 1202.0 725.0 L 1198.0 720.0" stroke="#16a34a" stroke-width="1.1"/>
+<text x="1200.0" y="724.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">LED2 BLUE</text>
+<text x="1166.0" y="735.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">LED_BAT_A</text>
+<text x="1234.0" y="735.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1290.0" y1="733.0" x2="1310.0" y2="733.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="1334.0" y1="733.0" x2="1354.0" y2="733.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="1310.0" y="728.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1322.0" y="724.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R52 1k</text>
+<text x="1288.0" y="735.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">LED_LOAD</text>
+<text x="1356.0" y="735.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">LED_LOAD_A</text>
+<line x1="1412.0" y1="733.0" x2="1432.0" y2="733.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="1456.0" y1="733.0" x2="1476.0" y2="733.0" stroke="#334155" stroke-width="1.2"/>
+<polygon points="1450.0,726.5 1450.0,739.5 1438.0,733.0" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="1438.0" y1="726.5" x2="1438.0" y2="739.5" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M 1441.0 725.0 L 1437.0 720.0 M 1446.0 725.0 L 1442.0 720.0" stroke="#16a34a" stroke-width="1.1"/>
+<text x="1444.0" y="724.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">LED3 AMBER</text>
+<text x="1410.0" y="735.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">LED_LOAD_A</text>
+<text x="1478.0" y="735.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1534.0" y1="733.0" x2="1554.0" y2="733.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="1578.0" y1="733.0" x2="1598.0" y2="733.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="1554.0" y="728.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1566.0" y="724.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R53 1k</text>
+<text x="1532.0" y="735.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">LED_ALERT</text>
+<text x="1600.0" y="735.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">LED_ALERT_A</text>
+<line x1="1168.0" y1="745.2" x2="1188.0" y2="745.2" stroke="#374151" stroke-width="1.2"/>
+<line x1="1212.0" y1="745.2" x2="1232.0" y2="745.2" stroke="#334155" stroke-width="1.2"/>
+<polygon points="1206.0,738.7 1206.0,751.7 1194.0,745.2" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="1194.0" y1="738.7" x2="1194.0" y2="751.7" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M 1197.0 737.2 L 1193.0 732.2 M 1202.0 737.2 L 1198.0 732.2" stroke="#16a34a" stroke-width="1.1"/>
+<text x="1200.0" y="736.7" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">LED4 YELLOW</text>
+<text x="1166.0" y="747.8" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">LED_ALERT_A</text>
+<text x="1234.0" y="747.8" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1290.0" y1="745.2" x2="1310.0" y2="745.2" stroke="#374151" stroke-width="1.2"/>
+<line x1="1334.0" y1="745.2" x2="1354.0" y2="745.2" stroke="#374151" stroke-width="1.2"/>
+<rect x="1310.0" y="741.0" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1322.0" y="736.7" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R54 1k</text>
+<text x="1288.0" y="747.8" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">LED_ALARM</text>
+<text x="1356.0" y="747.8" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">LED_ALARM_A</text>
+<line x1="1412.0" y1="745.2" x2="1432.0" y2="745.2" stroke="#374151" stroke-width="1.2"/>
+<line x1="1456.0" y1="745.2" x2="1476.0" y2="745.2" stroke="#334155" stroke-width="1.2"/>
+<polygon points="1450.0,738.7 1450.0,751.7 1438.0,745.2" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="1438.0" y1="738.7" x2="1438.0" y2="751.7" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M 1441.0 737.2 L 1437.0 732.2 M 1446.0 737.2 L 1442.0 732.2" stroke="#16a34a" stroke-width="1.1"/>
+<text x="1444.0" y="736.7" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">LED5 ORANGE</text>
+<text x="1410.0" y="747.8" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">LED_ALARM_A</text>
+<text x="1478.0" y="747.8" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<line x1="1534.0" y1="745.2" x2="1554.0" y2="745.2" stroke="#374151" stroke-width="1.2"/>
+<line x1="1578.0" y1="745.2" x2="1598.0" y2="745.2" stroke="#374151" stroke-width="1.2"/>
+<rect x="1554.0" y="741.0" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1566.0" y="736.7" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R55 1k</text>
+<text x="1532.0" y="747.8" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">LED_FAULT</text>
+<text x="1600.0" y="747.8" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">LED_FAULT_A</text>
+<line x1="1168.0" y1="757.4" x2="1188.0" y2="757.4" stroke="#374151" stroke-width="1.2"/>
+<line x1="1212.0" y1="757.4" x2="1232.0" y2="757.4" stroke="#334155" stroke-width="1.2"/>
+<polygon points="1206.0,750.9 1206.0,763.9 1194.0,757.4" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="1194.0" y1="750.9" x2="1194.0" y2="763.9" stroke="#0f172a" stroke-width="1.8"/>
+<path d="M 1197.0 749.4 L 1193.0 744.4 M 1202.0 749.4 L 1198.0 744.4" stroke="#16a34a" stroke-width="1.1"/>
+<text x="1200.0" y="748.9" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">LED6 RED</text>
+<text x="1166.0" y="760.0" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">LED_FAULT_A</text>
+<text x="1234.0" y="760.0" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<rect x="1108" y="790" width="534" height="250" rx="6" fill="#fff" stroke="#6d28d9" stroke-width="1.4" stroke-dasharray="6,3"/>
+<rect x="1116" y="781" width="336" height="18" rx="4" fill="#6d28d9"/>
+<text x="1124" y="793.5" font-size="9.2" font-weight="700" fill="#fff">BLOCK G: TRACER COM PORT (RS485 MODBUS + 5V/200mA)</text>
+<rect x="1126" y="822" width="82" height="70" rx="3" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.3"/>
+<text x="1167.0" y="818.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">J_COM COM_RS485_4P</text>
+<line x1="1208" y1="836" x2="1218" y2="836" stroke="#374151" stroke-width="1.1"/>
+<text x="1205" y="838.6" text-anchor="end" font-size="6.8" fill="#0f172a">1</text>
+<text x="1220" y="838.6" font-size="6.8" font-weight="600" fill="#374151">RS485_A</text>
+<line x1="1208" y1="850" x2="1218" y2="850" stroke="#374151" stroke-width="1.1"/>
+<text x="1205" y="852.6" text-anchor="end" font-size="6.8" fill="#0f172a">2</text>
+<text x="1220" y="852.6" font-size="6.8" font-weight="600" fill="#374151">RS485_B</text>
+<line x1="1208" y1="864" x2="1218" y2="864" stroke="#374151" stroke-width="1.1"/>
+<text x="1205" y="866.6" text-anchor="end" font-size="6.8" fill="#0f172a">3</text>
+<text x="1220" y="866.6" font-size="6.8" font-weight="600" fill="#374151">+5V_AUX_OUT</text>
+<line x1="1208" y1="878" x2="1218" y2="878" stroke="#334155" stroke-width="1.1"/>
+<text x="1205" y="880.6" text-anchor="end" font-size="6.8" fill="#0f172a">4</text>
+<text x="1220" y="880.6" font-size="6.8" font-weight="600" fill="#334155">GND</text>
+<rect x="1306.0" y="818.0" width="112.0" height="67.5" rx="3" fill="#fffdf5" stroke="#1e293b" stroke-width="1.6"/>
+<text x="1362.0" y="813.0" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">U8: THVD1450DR</text>
+<text x="1362.0" y="896.5" text-anchor="middle" font-size="8.2" fill="#475569">THVD1450DR (SOIC-8_P1.27mm)</text>
+<line x1="1306.0" y1="831.5" x2="1292.0" y2="831.5" stroke="#374151" stroke-width="1.2"/>
+<text x="1303.0" y="829.0" text-anchor="end" font-size="7.2" fill="#64748b">1</text>
+<text x="1310.0" y="834.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">RO</text>
+<text x="1289.0" y="834.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">RS485_RX</text>
+<line x1="1306.0" y1="845.0" x2="1292.0" y2="845.0" stroke="#374151" stroke-width="1.2"/>
+<text x="1303.0" y="842.5" text-anchor="end" font-size="7.2" fill="#64748b">2</text>
+<text x="1310.0" y="848.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">~RE</text>
+<text x="1289.0" y="847.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">RS485_DE</text>
+<line x1="1306.0" y1="858.5" x2="1292.0" y2="858.5" stroke="#374151" stroke-width="1.2"/>
+<text x="1303.0" y="856.0" text-anchor="end" font-size="7.2" fill="#64748b">3</text>
+<text x="1310.0" y="861.5" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">DE</text>
+<text x="1289.0" y="861.3" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">RS485_DE</text>
+<line x1="1306.0" y1="872.0" x2="1292.0" y2="872.0" stroke="#374151" stroke-width="1.2"/>
+<text x="1303.0" y="869.5" text-anchor="end" font-size="7.2" fill="#64748b">4</text>
+<text x="1310.0" y="875.0" text-anchor="start" font-size="8.2" font-weight="600" fill="#0f172a">DI</text>
+<text x="1289.0" y="874.8" text-anchor="end" font-size="7.6" font-weight="600" fill="#374151">RS485_TX</text>
+<line x1="1418.0" y1="831.5" x2="1432.0" y2="831.5" stroke="#334155" stroke-width="1.2"/>
+<text x="1421.0" y="829.0" text-anchor="start" font-size="7.2" fill="#64748b">5</text>
+<text x="1414.0" y="834.5" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">GND</text>
+<text x="1435.0" y="834.3" text-anchor="start" font-size="7.6" font-weight="600" fill="#334155">GND</text>
+<line x1="1418.0" y1="845.0" x2="1432.0" y2="845.0" stroke="#374151" stroke-width="1.2"/>
+<text x="1421.0" y="842.5" text-anchor="start" font-size="7.2" fill="#64748b">6</text>
+<text x="1414.0" y="848.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">A</text>
+<text x="1435.0" y="847.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">RS485_A</text>
+<line x1="1418.0" y1="858.5" x2="1432.0" y2="858.5" stroke="#374151" stroke-width="1.2"/>
+<text x="1421.0" y="856.0" text-anchor="start" font-size="7.2" fill="#64748b">7</text>
+<text x="1414.0" y="861.5" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">B</text>
+<text x="1435.0" y="861.3" text-anchor="start" font-size="7.6" font-weight="600" fill="#374151">RS485_B</text>
+<line x1="1418.0" y1="872.0" x2="1432.0" y2="872.0" stroke="#1d4ed8" stroke-width="1.2"/>
+<text x="1421.0" y="869.5" text-anchor="start" font-size="7.2" fill="#64748b">8</text>
+<text x="1414.0" y="875.0" text-anchor="end" font-size="8.2" font-weight="600" fill="#0f172a">VCC</text>
+<text x="1435.0" y="874.8" text-anchor="start" font-size="7.6" font-weight="600" fill="#1d4ed8">+3V3</text>
+<line x1="1198.0" y1="972.0" x2="1218.0" y2="972.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="1242.0" y1="972.0" x2="1262.0" y2="972.0" stroke="#374151" stroke-width="1.2"/>
+<polygon points="1236.0,965.5 1236.0,978.5 1224.0,972.0" fill="#fef3c7" stroke="#0f172a" stroke-width="1.3"/>
+<line x1="1224.0" y1="965.5" x2="1224.0" y2="978.5" stroke="#0f172a" stroke-width="1.8"/>
+<text x="1230.0" y="963.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">D_RS SM712</text>
+<text x="1196.0" y="974.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">RS485_A</text>
+<text x="1264.0" y="974.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">RS485_B</text>
+<line x1="1408.0" y1="972.0" x2="1428.0" y2="972.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="1452.0" y1="972.0" x2="1472.0" y2="972.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="1428.0" y="967.0" width="24" height="10" fill="#fff7ed" stroke="#0f172a" stroke-width="1.3"/>
+<path d="M 1428.0 972.0 Q 1434.0 967.0 1440.0 972.0 Q 1446.0 977.0 1452.0 972.0" fill="none" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="1440.0" y="963.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">F_AUX PPTC_200mA</text>
+<text x="1406.0" y="974.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">+5V_AUX</text>
+<text x="1474.0" y="974.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">+5V_AUX_OUT</text>
+<line x1="1198.0" y1="1000.0" x2="1218.0" y2="1000.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="1242.0" y1="1000.0" x2="1262.0" y2="1000.0" stroke="#374151" stroke-width="1.2"/>
+<rect x="1218.0" y="995.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1230.0" y="991.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R48 120R_1%</text>
+<text x="1196.0" y="1002.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">RS485_A</text>
+<text x="1264.0" y="1002.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#374151">RS485_B</text>
+<line x1="1408.0" y1="1000.0" x2="1428.0" y2="1000.0" stroke="#374151" stroke-width="1.2"/>
+<line x1="1452.0" y1="1000.0" x2="1472.0" y2="1000.0" stroke="#334155" stroke-width="1.2"/>
+<rect x="1428.0" y="995.8" width="24" height="8.4" fill="#ffffff" stroke="#0f172a" stroke-width="1.3"/>
+<text x="1440.0" y="991.5" text-anchor="middle" font-size="8.0" font-weight="700" fill="#0f172a">R49 10k</text>
+<text x="1406.0" y="1002.6" text-anchor="end" font-size="7.1" font-weight="600" fill="#374151">RS485_DE</text>
+<text x="1474.0" y="1002.6" text-anchor="start" font-size="7.1" font-weight="600" fill="#334155">GND</text>
+<rect x="38" y="1068" width="1604" height="82" rx="5" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+<text x="54" y="1093" font-size="11.5" font-weight="700" fill="#0f172a">TRACER2606BP-CLASS v3.0  •  60V COLD PV  •  100V SYNC BUCK (UCC27211)  •  12/24V SLA + 4S/8S LiFePO4  •  RS485 MODBUS + 5V/200mA</text>
+<text x="54" y="1115" font-size="9" fill="#334155">114×78 mm 4L 2oz/1oz/1oz/2oz ENIG (fits 124×89×30 mm potted aluminum enclosure) | Bottom pigtails: NTC · PV+- · BATT+- · LOAD+- · COM</text>
+<text x="54" y="1134" font-size="9" fill="#b91c1c">NOTE: SMDJ60A clamps 96.8V @31A (&lt;100V FETs/LM5164/LM5050, &lt;120V UCC27211). Add external clamp/series R if lightning-surge exposure; verify INA228 PV node vs 85V max.</text>
+</svg>
