@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
-<title>STM32 Solar PMB Suite v5.6</title>
+<title>STM32 Solar PMB Suite v5.7</title>
 <style>
   :root{--bg:#0b1016;--panel:#131b24;--card:#0e151e;--border:#253142;--text:#eef2f6;--muted:#8b9bb0;--accent:#38bdf8;--ok:#22c55e;--warn:#f59e0b;--err:#ef4444}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -127,7 +127,7 @@
 <body>
 <header>
   <div class="hrow">
-    <div><div class="title">STM32 Solar MPPT Suite v5.6</div><div class="sub" id="boardSub">Tracer2606BP-Class • 60V PV • RS485 Modbus</div></div>
+    <div><div class="title">STM32 Solar MPPT Suite v5.7</div><div class="sub" id="boardSub">Tracer2606BP-Class • 60V PV • RS485 Modbus</div></div>
     <div class="hright">
       <div class="chip-ok" id="boardBadge">v3.0</div>
       <button class="share-top" onclick="openShare()">↗ Share</button>
@@ -201,7 +201,7 @@
       </div>
       <div id="g3Ctrls" style="display:flex;gap:5px;align-items:center">
         <span style="font-size:9.5px;color:#94a3b8">Explode</span>
-        <input type="range" id="gExplode" min="0" max="14" step="0.5" value="5.5" oninput="g3.explode=+this.value;drawGerb3D()"/>
+        <input type="range" id="gExplode" min="0" max="14" step="0.5" value="5.5" oninput="g3.explode=+this.value;schedGerb()"/>
         <button class="btn sel" id="g3Iso" onclick="setG3View('iso')">Iso</button>
         <button class="btn" id="g3Top" onclick="setG3View('top')">Top</button>
         <button class="btn" id="g3Side" onclick="setG3View('side')">Side</button>
@@ -529,12 +529,108 @@ const gbar=document.getElementById('gerbLayers');
 [...GORD,'DRILL'].forEach(k=>{const l=document.createElement('label');l.className='toggle';const cb=document.createElement('input');cb.type='checkbox';cb.checked=gvis[k];cb.onchange=()=>{gvis[k]=cb.checked;renderGerbActive();};const sw=document.createElement('span');sw.className='sw';sw.style.background=k==='DRILL'?'#000':GCOL[k];sw.style.border='1px solid #64748b';l.append(cb,sw,document.createTextNode(k.replace('.',' ').split(' ')[0]));gbar.append(l);});
 const gCv=document.getElementById('gCv'),gCtx=gCv.getContext('2d');let gcam={cx:57,cy:39,scale:2.8};
 function fitGerb(){const r=gCv.parentElement.getBoundingClientRect();if(r.width<5)return;gcam={cx:B.board_w/2,cy:B.board_h/2,scale:Math.min((r.width-14)/B.board_w,(r.height-14)/B.board_h)};drawGerb();}
+let _gerbOff = null, _gerbRaf = 0;
+function getGerbCache(k){
+  if(!B._gCache) B._gCache = {};
+  if(B._gCache[k]) return B._gCache[k];
+  const cmds = B.gerbers[k] || [];
+  const c = { pd:[], pc:[], ld:new Map(), lc:new Map(), fd:[], fc:[], l3d:[[],[],[]], l3c:[[],[],[]] };
+  for(let i=0; i<cmds.length; i++){
+    const m = cmds[i], isC = (m[1]==='C');
+    if(m[0]==='P'){
+      (isC ? c.pc : c.pd).push(m[2]);
+    } else if(m[0]==='L'){
+      const w = Math.max(0.05, +(m[6]||0.2));
+      const mp = isC ? c.lc : c.ld;
+      const wk = w.toFixed(2);
+      let arr = mp.get(wk); if(!arr){ arr = [w]; mp.set(wk, arr); }
+      arr.push(m[2], m[3], m[4], m[5]);
+      const b = w <= 0.30 ? 0 : (w <= 1.0 ? 1 : 2);
+      (isC ? c.l3c[b] : c.l3d[b]).push(m[2], m[3], m[4], m[5]);
+    } else if(m[0]==='F'){
+      (isC ? c.fc : c.fd).push(m);
+    }
+  }
+  B._gCache[k] = c;
+  return c;
+}
+function schedGerb(){
+  if(_gerbRaf) return;
+  _gerbRaf = requestAnimationFrame(()=>{
+    _gerbRaf = 0;
+    if(gerbMode==='3d') drawGerb3D(); else drawGerb();
+  });
+}
 function drawGerb(){
-  const r=gCv.parentElement.getBoundingClientRect();if(r.width<5)return;const dpr=window.devicePixelRatio||1;gCv.width=Math.max(1,r.width*dpr);gCv.height=Math.max(1,r.height*dpr);
-  gCtx.setTransform(dpr,0,0,dpr,0,0);gCtx.fillStyle='#070b10';gCtx.fillRect(0,0,r.width,r.height);
-  const off=document.createElement('canvas');off.width=gCv.width;off.height=gCv.height;const ox=off.getContext('2d');
-  GORD.forEach(k=>{if(!gvis[k]||!B.gerbers[k])return;ox.setTransform(1,0,0,1,0,0);ox.clearRect(0,0,off.width,off.height);ox.setTransform(dpr*gcam.scale,0,0,-dpr*gcam.scale,dpr*(r.width/2-gcam.cx*gcam.scale),dpr*(r.height/2+gcam.cy*gcam.scale));ox.lineCap='round';ox.lineJoin='round';const col=GCOL[k];B.gerbers[k].forEach(c=>{const cl=c[1]==='C';ox.globalCompositeOperation=cl?'destination-out':'source-over';ox.fillStyle=cl?'#000':col;ox.strokeStyle=cl?'#000':col;if(c[0]==='P'){ox.beginPath();c[2].forEach((pt,i)=>i?ox.lineTo(pt[0],pt[1]):ox.moveTo(pt[0],pt[1]));ox.closePath();ox.fill();}else if(c[0]==='L'){ox.lineWidth=c[6];ox.beginPath();ox.moveTo(c[2],c[3]);ox.lineTo(c[4],c[5]);ox.stroke();}else if(c[0]==='F'){if(c[2]==='C'){ox.beginPath();ox.arc(c[3],c[4],c[5]/2,0,Math.PI*2);ox.fill();}else ox.fillRect(c[3]-c[5]/2,c[4]-c[6]/2,c[5],c[6]);}});gCtx.setTransform(1,0,0,1,0,0);gCtx.globalAlpha=0.88;gCtx.drawImage(off,0,0);gCtx.globalAlpha=1;});
-  if(gvis['DRILL']){gCtx.setTransform(dpr*gcam.scale,0,0,-dpr*gcam.scale,dpr*(r.width/2-gcam.cx*gcam.scale),dpr*(r.height/2+gcam.cy*gcam.scale));gCtx.fillStyle='#070b10';gCtx.strokeStyle='#cbd5e1';gCtx.lineWidth=0.06;B.drills.forEach(([x,y,d])=>{gCtx.beginPath();gCtx.arc(x,y,d/2,0,Math.PI*2);gCtx.fill();gCtx.stroke();});}
+  try {
+    const r = gCv.parentElement.getBoundingClientRect();
+    if(r.width < 5 || r.height < 5) return;
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    const W = Math.max(1, Math.round(r.width * dpr));
+    const H = Math.max(1, Math.round(r.height * dpr));
+    if(gCv.width !== W || gCv.height !== H){ gCv.width = W; gCv.height = H; }
+    if(!_gerbOff){ _gerbOff = document.createElement('canvas'); }
+    if(_gerbOff.width !== W || _gerbOff.height !== H){ _gerbOff.width = W; _gerbOff.height = H; }
+    const ox = _gerbOff.getContext('2d');
+    gCtx.setTransform(dpr,0,0,dpr,0,0);
+    gCtx.fillStyle = '#070b10';
+    gCtx.fillRect(0,0,r.width,r.height);
+    const tx = dpr*(r.width/2 - gcam.cx*gcam.scale), ty = dpr*(r.height/2 + gcam.cy*gcam.scale);
+    const sc = dpr*gcam.scale;
+    const drawPass = (polys, lmap, flashes, comp, color) => {
+      if(!polys.length && !lmap.size && !flashes.length) return;
+      ox.globalCompositeOperation = comp;
+      ox.fillStyle = color; ox.strokeStyle = color;
+      if(polys.length){
+        ox.beginPath();
+        for(let p=0; p<polys.length; p++){
+          const pts = polys[p];
+          for(let i=0; i<pts.length; i++) i ? ox.lineTo(pts[i][0], pts[i][1]) : ox.moveTo(pts[i][0], pts[i][1]);
+          ox.closePath();
+        }
+        ox.fill();
+      }
+      lmap.forEach(arr => {
+        ox.lineWidth = arr[0];
+        ox.beginPath();
+        for(let i=1; i<arr.length; i+=4){ ox.moveTo(arr[i], arr[i+1]); ox.lineTo(arr[i+2], arr[i+3]); }
+        ox.stroke();
+      });
+      if(flashes.length){
+        ox.beginPath();
+        for(let i=0; i<flashes.length; i++){
+          const f = flashes[i];
+          if(f[2]==='C'){ const rr = f[5]/2; ox.moveTo(f[3]+rr, f[4]); ox.arc(f[3], f[4], rr, 0, Math.PI*2); }
+          else ox.rect(f[3]-f[5]/2, f[4]-f[6]/2, f[5], f[6]);
+        }
+        ox.fill();
+      }
+    };
+    for(let li=0; li<GORD.length; li++){
+      const k = GORD[li];
+      if(!gvis[k] || !B.gerbers[k]) continue;
+      const c = getGerbCache(k);
+      ox.setTransform(1,0,0,1,0,0); ox.globalCompositeOperation = 'source-over'; ox.clearRect(0,0,W,H);
+      ox.setTransform(sc,0,0,-sc,tx,ty); ox.lineCap='round'; ox.lineJoin='round';
+      drawPass(c.pd, c.ld, c.fd, 'source-over', GCOL[k]);
+      drawPass(c.pc, c.lc, c.fc, 'destination-out', '#000');
+      ox.globalCompositeOperation = 'source-over';
+      gCtx.setTransform(1,0,0,1,0,0); gCtx.globalAlpha = 0.88; gCtx.drawImage(_gerbOff,0,0); gCtx.globalAlpha = 1;
+    }
+    if(gvis['DRILL'] && B.drills.length){
+      gCtx.setTransform(sc,0,0,-sc,tx,ty);
+      gCtx.fillStyle = '#070b10'; gCtx.strokeStyle = '#cbd5e1'; gCtx.lineWidth = Math.max(0.05, 0.7/gcam.scale);
+      gCtx.beginPath();
+      for(let i=0; i<B.drills.length; i++){
+        const d = B.drills[i], rr = d[2]/2;
+        gCtx.moveTo(d[0]+rr, d[1]); gCtx.arc(d[0], d[1], rr, 0, Math.PI*2);
+      }
+      gCtx.fill(); gCtx.stroke();
+    }
+  } catch(err){
+    const gi = document.getElementById('gerbInfo');
+    if(gi) gi.textContent = 'Gerber 2D error: ' + err.message;
+  }
 }
 /* unified 2D/3D gesture handler bound below */
 function renderBom(){
@@ -897,7 +993,7 @@ function selectBoard(id){
 function goTab(id,btn){
   document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-  if(id==='gerbView') setTimeout(()=>{if(gerbMode==='3d')drawGerb3D();else fitGerb();},20);
+  if(id==='gerbView') requestAnimationFrame(()=>{if(gerbMode==='3d')drawGerb3D();else fitGerb();});
   if(id==='pcb3dView') setTimeout(draw3D,25);
   if(id==='simView') setTimeout(drawSimCharts,25);
 }
@@ -1683,17 +1779,17 @@ function renderGerbActive(){ if(gerbMode==='3d') drawGerb3D(); else drawGerb(); 
     const prev = g3.pts.get(e.pointerId);
     g3.pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
     if(gerbMode==='2d'){
-      if(g3.pts.size===1){ gcam.cx-=(e.clientX-prev.x)/gcam.scale; gcam.cy+=(e.clientY-prev.y)/gcam.scale; drawGerb(); }
-      else if(g3.pts.size===2){ const [a,b]=[...g3.pts.values()]; const d=Math.hypot(b.x-a.x,b.y-a.y); if(g3.lastDist>5){ gcam.scale=Math.max(1.2,Math.min(35,gcam.scale*d/g3.lastDist)); drawGerb(); } g3.lastDist=d; }
+      if(g3.pts.size===1){ gcam.cx-=(e.clientX-prev.x)/gcam.scale; gcam.cy+=(e.clientY-prev.y)/gcam.scale; schedGerb(); }
+      else if(g3.pts.size===2){ const [a,b]=[...g3.pts.values()]; const d=Math.hypot(b.x-a.x,b.y-a.y); if(g3.lastDist>5){ gcam.scale=Math.max(1.2,Math.min(35,gcam.scale*d/g3.lastDist)); schedGerb(); } g3.lastDist=d; }
     } else {
       if(g3.pts.size===1){
         g3.yaw -= (e.clientX - prev.x) * 0.0095;
         g3.pitch = Math.max(0.01, Math.min(3.13, g3.pitch - (e.clientY - prev.y) * 0.0095));
         ['g3Iso','g3Top','g3Side','g3Bot'].forEach(id=>document.getElementById(id).classList.remove('sel'));
-        drawGerb3D();
+        schedGerb();
       } else if(g3.pts.size===2){
         const [a,b]=[...g3.pts.values()]; const d=Math.hypot(b.x-a.x,b.y-a.y);
-        if(g3.lastDist>5){ g3.zoom=Math.max(0.45,Math.min(4.2,g3.zoom*d/g3.lastDist)); drawGerb3D(); }
+        if(g3.lastDist>5){ g3.zoom=Math.max(0.45,Math.min(4.2,g3.zoom*d/g3.lastDist)); schedGerb(); }
         g3.lastDist=d;
       }
     }
@@ -1702,8 +1798,8 @@ function renderGerbActive(){ if(gerbMode==='3d') drawGerb3D(); else drawGerb(); 
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   cv.addEventListener('wheel', e=>{
     e.preventDefault();
-    if(gerbMode==='2d'){ gcam.scale=Math.max(1.2,Math.min(35,gcam.scale*(e.deltaY>0?0.88:1.14))); drawGerb(); }
-    else { g3.zoom=Math.max(0.45,Math.min(4.2,g3.zoom*(e.deltaY>0?0.90:1.11))); drawGerb3D(); }
+    if(gerbMode==='2d'){ gcam.scale=Math.max(1.2,Math.min(35,gcam.scale*(e.deltaY>0?0.88:1.14))); schedGerb(); }
+    else { g3.zoom=Math.max(0.45,Math.min(4.2,g3.zoom*(e.deltaY>0?0.90:1.11))); schedGerb(); }
   }, {passive:false});
 })();
 
@@ -1721,100 +1817,142 @@ const G3_COL = {
 };
 
 function drawGerb3D(){
-  const cv = window._gCvEl || document.getElementById('gCv');
-  const ctx = window._gCtxEl || cv.getContext('2d');
-  const r = cv.parentElement.getBoundingClientRect();
-  if(r.width < 10 || r.height < 10) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const bg = ctx.createRadialGradient(r.width/2, r.height*0.44, 15, r.width/2, r.height/2, Math.max(r.width,r.height)*0.75);
-  bg.addColorStop(0, '#162436'); bg.addColorStop(1, '#070b10');
-  ctx.fillStyle = bg; ctx.fillRect(0, 0, r.width, r.height);
+  try {
+    const cv = window._gCvEl || document.getElementById('gCv');
+    const ctx = window._gCtxEl || cv.getContext('2d');
+    const r = cv.parentElement.getBoundingClientRect();
+    if(r.width < 10 || r.height < 10) return;
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    const cw = Math.round(r.width * dpr), ch = Math.round(r.height * dpr);
+    if(cv.width !== cw || cv.height !== ch){ cv.width = cw; cv.height = ch; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const W = r.width, H = r.height, bw = B.board_w, bh = B.board_h, hbw = bw*0.5, hbh = bh*0.5;
+    const bg = ctx.createRadialGradient(W/2, H*0.44, 15, W/2, H/2, Math.max(W,H)*0.75);
+    bg.addColorStop(0, '#162436'); bg.addColorStop(1, '#070b10');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
-  const W = r.width, H = r.height, bw = B.board_w, bh = B.board_h;
-  const cyaw = Math.cos(g3.yaw), syaw = Math.sin(g3.yaw);
-  const cp = Math.cos(g3.pitch), sp = Math.sin(g3.pitch);
-  const scale = Math.min(W, H) * 0.72 / Math.max(bw, bh * 1.15) * g3.zoom;
-  const camD = 320, eFactor = g3.explode * 0.65;
-  const xf = (x, y, z) => {
-    const lx = x - bw/2, ly = (bh - y) - bh/2;
-    const x1 = lx*cyaw - ly*syaw, y1 = lx*syaw + ly*cyaw;
-    const y2 = y1*cp - z*sp, z2 = y1*sp + z*cp;
-    const pr = camD / Math.max(60, camD - z2);
-    return [W/2 + x1*scale*pr, H/2 + y2*scale*pr, z2];
-  };
+    const cyaw = Math.cos(g3.yaw), syaw = Math.sin(g3.yaw);
+    const cp = Math.cos(g3.pitch), sp = Math.sin(g3.pitch);
+    const scale = Math.min(W, H) * 0.72 / Math.max(bw, bh * 1.15) * g3.zoom;
+    const camD = 320, eScale = 0.20 + g3.explode * 0.65 * 0.22;
+    const hW = W * 0.5, hH = H * 0.5;
+    let _px = 0, _py = 0, _pz = 0;
+    const prj = (x, y, z) => {
+      const lx = x - hbw, ly = hbh - y;
+      const x1 = lx*cyaw - ly*syaw, y1 = lx*syaw + ly*cyaw;
+      const y2 = y1*cp - z*sp; _pz = y1*sp + z*cp;
+      const sc = scale * camD / Math.max(60, camD - _pz);
+      _px = hW + x1*sc; _py = hH + y2*sc;
+    };
 
-  // Sort active Gerber layers back-to-front by camera depth of their plane center!
-  const active = GORD.filter(k => gvis[k] && B.gerbers[k]).map(k => {
-    const lz = G_STACK_Z[k] * (0.20 + eFactor * 0.22);
-    return { k, lz, dz: xf(bw/2, bh/2, lz)[2] };
-  }).sort((a, b) => a.dz - b.dz);
-
-  // Faint substrate plate at z=0 when exploded
-  if(g3.explode > 0.2){
-    const c = [[0,0,0],[bw,0,0],[bw,bh,0],[0,bh,0]].map(v=>xf(v[0],v[1],v[2]));
-    ctx.beginPath(); c.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath();
-    ctx.fillStyle = 'rgba(13,60,44,0.22)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(250,204,21,0.35)'; ctx.lineWidth = 0.8; ctx.stroke();
-  }
-
-  // Draw vertical Excellon drill barrels connecting bottom <-> top active layers
-  if(gvis['DRILL'] && B.drills.length){
-    const zLo = -2.2 * (0.20 + eFactor * 0.22);
-    const zHi =  2.2 * (0.20 + eFactor * 0.22);
-    ctx.strokeStyle = 'rgba(226,232,240,0.42)';
-    ctx.lineCap = 'round';
-    for(let i=0; i<B.drills.length; i++){
-      const [dx, dy, dd] = B.drills[i];
-      const p0 = xf(dx, dy, zLo), p1 = xf(dx, dy, zHi);
-      ctx.lineWidth = Math.max(0.6, dd * scale * 0.55);
-      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+    const active = [];
+    for(let i=0; i<GORD.length; i++){
+      const k = GORD[i];
+      if(!gvis[k] || !B.gerbers[k]) continue;
+      const lz = G_STACK_Z[k] * eScale;
+      prj(hbw, hbh, lz);
+      active.push({ k, lz, dz: _pz });
     }
-  }
+    active.sort((a, b) => a.dz - b.dz);
 
-  // Draw each RS-274X Gerber layer directly in 3D space!
-  for(const {k, lz} of active){
-    const col = G3_COL[k] || '#94a3b8';
-    const isMask = k.includes('Mask'), isPlane = (k==='In1_Cu.g1'||k==='B_Cu.gbl');
-    const c = [[0,0,lz],[bw,0,lz],[bw,bh,lz],[0,bh,lz]].map(v=>xf(v[0],v[1],v[2]));
-    ctx.beginPath(); c.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath();
-    ctx.fillStyle = isMask ? 'rgba(16,185,129,0.08)' : isPlane ? 'rgba(15,118,110,0.14)' : 'rgba(15,23,42,0.06)';
-    ctx.fill();
-    ctx.strokeStyle = col; ctx.globalAlpha = 0.48; ctx.lineWidth = 0.9; ctx.stroke();
-    ctx.globalAlpha = isMask ? 0.42 : 0.88;
+    if(g3.explode > 0.2){
+      ctx.beginPath();
+      prj(0,0,0); ctx.moveTo(_px,_py); prj(bw,0,0); ctx.lineTo(_px,_py);
+      prj(bw,bh,0); ctx.lineTo(_px,_py); prj(0,bh,0); ctx.lineTo(_px,_py); ctx.closePath();
+      ctx.fillStyle = 'rgba(13,60,44,0.22)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(250,204,21,0.35)'; ctx.lineWidth = 0.8; ctx.stroke();
+    }
 
-    const cmds = B.gerbers[k];
-    ctx.lineCap = 'round';
-    for(let i=0; i<cmds.length; i++){
-      const cm = cmds[i];
-      if(cm[0]==='P'){
-        const isClr = cm[1]==='C';
-        ctx.beginPath(); cm[2].forEach((pt,j)=>{ const q=xf(pt[0],pt[1],lz); j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]); }); ctx.closePath();
-        ctx.fillStyle = isClr ? '#070b10' : col;
-        ctx.globalAlpha = isClr ? 0.65 : (isPlane ? 0.22 : 0.72);
+    if(gvis['DRILL'] && B.drills.length){
+      const zLo = -2.2 * eScale, zHi = 2.2 * eScale;
+      ctx.strokeStyle = 'rgba(226,232,240,0.45)';
+      ctx.lineWidth = Math.max(0.7, 0.35 * scale);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      for(let i=0; i<B.drills.length; i++){
+        const d = B.drills[i];
+        prj(d[0], d[1], zLo); const x0=_px, y0=_py;
+        prj(d[0], d[1], zHi);
+        ctx.moveTo(x0, y0); ctx.lineTo(_px, _py);
+      }
+      ctx.stroke();
+    }
+
+    const wPx = [Math.max(0.55, 0.22*scale*0.85), Math.max(1.0, 0.65*scale*0.85), Math.max(2.0, 1.8*scale*0.85)];
+    for(let ai=0; ai<active.length; ai++){
+      const { k, lz } = active[ai];
+      const col = G3_COL[k] || '#94a3b8';
+      const isMask = k.includes('Mask'), isPlane = (k==='In1_Cu.g1' || k==='B_Cu.gbl');
+      const c = getGerbCache(k);
+
+      ctx.beginPath();
+      prj(0,0,lz); ctx.moveTo(_px,_py); prj(bw,0,lz); ctx.lineTo(_px,_py);
+      prj(bw,bh,lz); ctx.lineTo(_px,_py); prj(0,bh,lz); ctx.lineTo(_px,_py); ctx.closePath();
+      ctx.fillStyle = isMask ? 'rgba(16,185,129,0.08)' : isPlane ? 'rgba(15,118,110,0.14)' : 'rgba(15,23,42,0.06)';
+      ctx.fill();
+      ctx.strokeStyle = col; ctx.globalAlpha = 0.48; ctx.lineWidth = 0.9; ctx.stroke();
+
+      // Dark polygons batched
+      if(c.pd.length){
+        ctx.fillStyle = col; ctx.globalAlpha = isPlane ? 0.24 : 0.72;
+        ctx.beginPath();
+        for(let p=0; p<c.pd.length; p++){
+          const pts = c.pd[p];
+          for(let j=0; j<pts.length; j++){ prj(pts[j][0], pts[j][1], lz); j ? ctx.lineTo(_px,_py) : ctx.moveTo(_px,_py); }
+          ctx.closePath();
+        }
         ctx.fill();
-        ctx.globalAlpha = isMask ? 0.42 : 0.88;
-      } else if(cm[0]==='L'){
-        if(cm[1]==='C') continue;
-        const p0=xf(cm[2],cm[3],lz), p1=xf(cm[4],cm[5],lz);
-        ctx.strokeStyle = col;
-        ctx.lineWidth = Math.max(0.55, Math.min(4.0, cm[6]*scale*0.8));
-        ctx.beginPath(); ctx.moveTo(p0[0],p0[1]); ctx.lineTo(p1[0],p1[1]); ctx.stroke();
-      } else if(cm[0]==='F'){
-        const q=xf(cm[3],cm[4],lz);
-        ctx.fillStyle = cm[1]==='C' ? '#070b10' : col;
-        const rr = Math.max(0.65, Math.min(6, (cm[5]||0.6)*0.44*scale));
-        ctx.beginPath(); ctx.arc(q[0], q[1], rr, 0, Math.PI*2); ctx.fill();
+      }
+      // Batched lines (3 width buckets -> 3 stroke calls per layer max!)
+      ctx.strokeStyle = col; ctx.lineCap = 'round';
+      ctx.globalAlpha = isMask ? 0.42 : 0.88;
+      for(let b=0; b<3; b++){
+        const arr = c.l3d[b];
+        if(!arr.length) continue;
+        ctx.lineWidth = wPx[b];
+        ctx.beginPath();
+        for(let i=0; i<arr.length; i+=4){
+          prj(arr[i], arr[i+1], lz); const x0=_px, y0=_py;
+          prj(arr[i+2], arr[i+3], lz);
+          ctx.moveTo(x0, y0); ctx.lineTo(_px, _py);
+        }
+        ctx.stroke();
+      }
+      // Batched dark flashes (fast rect for tiny pads, arc for larger)
+      if(c.fd.length){
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        for(let i=0; i<c.fd.length; i++){
+          const f = c.fd[i];
+          prj(f[3], f[4], lz);
+          const rr = Math.max(0.65, Math.min(6, (f[5]||0.6)*0.44*scale));
+          if(rr < 1.8) ctx.rect(_px-rr, _py-rr, rr*2, rr*2);
+          else { ctx.moveTo(_px+rr, _py); ctx.arc(_px, _py, rr, 0, 6.283185); }
+        }
+        ctx.fill();
+      }
+      // Batched clear anti-pads (only draw on copper planes when visible)
+      if(c.fc.length && isPlane){
+        ctx.fillStyle = '#070b10'; ctx.globalAlpha = 0.70;
+        ctx.beginPath();
+        for(let i=0; i<c.fc.length; i++){
+          const f = c.fc[i];
+          prj(f[3], f[4], lz);
+          const rr = Math.max(0.7, Math.min(6, (f[5]||0.6)*0.40*scale));
+          ctx.rect(_px-rr, _py-rr, rr*2, rr*2);
+        }
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if(g3.explode > 1.0){
+        prj(bw + 3.5, hbh, lz);
+        ctx.font = 'bold 9px ui-monospace,monospace';
+        ctx.fillStyle = col; ctx.fillText(k.split('.')[0], _px, _py+3);
       }
     }
-    ctx.globalAlpha = 1;
-    // Tiny floating layer badge on right corner when exploded
-    if(g3.explode > 1.0){
-      const lp = xf(bw + 3.5, bh * 0.5, lz);
-      ctx.font = 'bold 9px ui-monospace,monospace';
-      ctx.fillStyle = col; ctx.fillText(k.split('.')[0], lp[0], lp[1]+3);
-    }
+  } catch(err){
+    const gi = document.getElementById('gerbInfo');
+    if(gi) gi.textContent = 'Gerber 3D error: ' + err.message;
   }
 }
 
