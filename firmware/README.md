@@ -5,9 +5,9 @@ Supports **this v1.0 board**, **new v2.0 dual-load + USB-C + ESP32-S3 board**, a
 ## Supported Board Profiles
 | Profile Flag | Target Hardware | Pack | Loads | Extras |
 | :--- | :--- | :--- | :--- | :--- |
-| `BOARD_PMB_V1_8S` | v1.0 (116×88 mm) | 8S LiFePO4 (28.8 V CV) | 1× 10 A (`0x40`) | FDCAN1, USART1, 6 Status LEDs |
-| `BOARD_PMB_V2_8S_DUAL` | **v2.0 (134×102 mm)** | 8S LiFePO4 (28.8 V CV) | **2× 10 A** (`0x40` crit / `0x41` shed) | USB-C FS, ESP32-S3 UART2, FDCAN1, 7 Status LEDs |
-| `BOARD_PMB_V3_TRACER60V` | **v3.0 (114×78 mm)** | 12/24 V SLA / 4S/8S LiFePO4 | 1× 10 A | 60 V PV sync buck, RS485 Modbus, 6 Status LEDs |
+| `BOARD_PMB_V1_8S` | v1.0 (116×104 mm) | 24–60 V PV, 8S 25.6 V LiFePO4, 24.8 V out | 1× 10 A (`0x40`) | FDCAN1, USART1, 6 Status LEDs |
+| `BOARD_PMB_V2_8S_DUAL` | **v2.0 (134×118 mm)** | 24–60 V PV, 8S 25.6 V LiFePO4, 24.8 V out | **2× 10 A** (`0x40` crit / `0x41` shed) | USB-C FS, ESP32-S3 UART2, FDCAN1, 7 Status LEDs |
+| `BOARD_PMB_V3_TRACER60V` | **v3.0 (114×95 mm)** | 24–60 V PV, 8S 25.6 V LiFePO4, 24.8 V out | 1× 10 A | 100 V sync buck, **RS485 Modbus DMA**, FDCAN1, 6 Status LEDs |
 | `BOARD_PMB_CUSTOM_4S` | Template | 4S LiFePO4 (14.4 V CV) | 1× 10 A | Ready to tune |
 | `BOARD_PMB_CUSTOM_16S` | Template | 16S LiFePO4 (57.6 V CV) | 2× 10 A | Ready to tune |
 

@@ -67,6 +67,7 @@ CSD19532Q5B,"Q1,Q2,Q3,Q4,Q_R1,Q_R2",SON5x6_VSONP8,CSD19532Q5B,TI,6,,"100V ideal 
 10k,R49,R_0603,RC0603FR-0710KL,Yageo,1,,RS485 DE/RE default RX
 10R,"R5,R6,R7,R8",R_0603,0603-STD,Yageo/Samsung,4,,INA1 PV filter+
 4.7R,"RG1,RG2",R_0603,0603-STD,Yageo/Samsung,2,,Buck HS gate R
+0R_1206_STAR,R_NT1,R_1206_StarTie,RC1206JR-070RL,Yageo,1,,Single-point star-ground tie linking In1.Cu GND and B.Cu PGND
 100k,R_REN,R_0603,RC0603FR-07100KL,Yageo/Samsung,1,,Always-on EN (>12V)
 300k_1%,R_RFB1,R_0603,RC0603FR-07300KL,Yageo/Samsung,1,,FB top: 0.8*(1+300k/10k)=24.80V (<=26V)
 10k_1%,"R_RFB2,R_RILIM,R_RCMP",R_0603,RC0603FR-0710KL,Yageo/Samsung,3,,FB bot (Vref=0.800V +/-1%)

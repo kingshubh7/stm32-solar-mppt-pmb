@@ -81,6 +81,7 @@ CSD19532Q5B,"Q_R1,Q_R2",SON5x6_VSONP8,CSD19532Q5B,TI,2,,24.8V reg high-side 100V
 909k_1%,"R8,R35",R_0603,RC0603FR-07909KL,Yageo/Samsung,2,,ACUV top (23.83V UV)
 24.9k_1%,R9,R_0603,RC0603FR-0724K9L,Yageo/Samsung,1,,ACUV-ACOV mid
 2.2R,"RG1,RG2,RG3,RG4",R_0603,RC0603FR-072R2L,Yageo,4,,Buck HS gate resistor
+0R_1206_STAR,R_NT1,R_1206_StarTie,RC1206JR-070RL,Yageo,1,,Single-point star-ground tie linking In1.Cu GND and B.Cu PGND
 300k_1%,R_RFB1,R_0603,RC0603FR-07300KL,Yageo/Samsung,1,,FB top: 0.8*(1+300k/10k)=24.80V (<=26V)
 33.2k_1%,R_RT,R_0603,RC0603FR-0733K2L,Yageo/Samsung,1,,300kHz switching clock
 10k_NTC,TH2,R_0603,NCP18XH103F03RB,Various,1,,PCB thermal derate NTC

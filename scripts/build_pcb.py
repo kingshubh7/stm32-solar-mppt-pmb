@@ -792,6 +792,13 @@ def build_parts() -> List[Part]:
     # ---- Block D3: Dedicated 24.80V (<=26.0V MAX!) 10A Regulated Output Buck (LM5145RGYR) ----
     add_lm5145_24v8_stage(parts, 11.5, 84.5, in_net="VBAT_BUS", out_net="VLOAD_24V", block="D3_OutReg_24V8")
 
+    # ---- Single-Point Star-Ground Tie (In1.Cu GND <-> B.Cu PGND via 0R 1206 jumper) ----
+    parts.append(Part("R_NT1", "0R_1206_STAR", "R_1206_StarTie", "RC1206JR-070RL", "Yageo", "E_Aux_Power", 51.0, 45.0, 0, "F.Cu", 4.6, 2.2, 0.25,
+                      pads=[PadDef("1", -1.5, 0.0, 1.2, 1.8, shape="roundrect", net="GND"),
+                            PadDef("2", +1.5, 0.0, 1.2, 1.8, shape="roundrect", net="PGND")],
+                      extra_vias=[(-3.0, 0.0, "GND", 0.7, 0.35), (+3.0, 0.0, "PGND", 0.7, 0.35)],
+                      desc="Single-point star-ground tie linking In1.Cu GND and B.Cu PGND"))
+
     return parts
 
 

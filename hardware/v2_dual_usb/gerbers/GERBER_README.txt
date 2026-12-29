@@ -12,7 +12,7 @@ Layers included (11 CAM files + stackup + BOM + CPL):
   - stm32_solar_pmb-F_SilkS.gto   (Top silkscreen, pin-1 dots, +/- polarity, ratings)
   - stm32_solar_pmb-B_SilkS.gbo   (Bottom silkscreen, stackup & star-tie note)
   - stm32_solar_pmb-Edge_Cuts.gm1 (Board outline: 116 x 88 mm, R=3 mm)
-  - stm32_solar_pmb-PTH.drl       (Excellon 2 plated drills, 626 hits, 9 tools)
+  - stm32_solar_pmb-PTH.drl       (Excellon 2 plated drills, 628 hits, 10 tools)
 
 IMPORTANT PRE-ORDER CHECK:
   kicad-cli was not installed in the generating environment, so this bundle represents

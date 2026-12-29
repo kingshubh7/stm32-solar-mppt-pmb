@@ -67,7 +67,7 @@ def pads_sot23_5(n1: str, n2: str, n3: str, n4: str, n5: str) -> List[bp.PadDef]
 
 def build_v2_parts() -> List[bp.Part]:
     # Start from verified v1.0 parts & shift/adapt cleanly onto 134 x 98 mm canvas
-    parts = [p for p in bp.build_parts() if p.ref not in ("R53", "R54", "R55", "LED4", "LED5", "LED6", "U14", "Q_R1", "Q_R2", "L_OUT", "C_RO1", "C_RO2", "R_RFB1", "R_RFB2", "R_RT", "R_REN", "R_RILIM", "C_RSS", "C_RBST", "C_RVCC", "R_RCMP", "C_RCMP")]
+    parts = [p for p in bp.build_parts() if p.ref not in ("R_NT1", "R53", "R54", "R55", "LED4", "LED5", "LED6", "U14", "Q_R1", "Q_R2", "L_OUT", "C_RO1", "C_RO2", "R_RFB1", "R_RFB2", "R_RT", "R_REN", "R_RILIM", "C_RSS", "C_RBST", "C_RVCC", "R_RCMP", "C_RCMP")]
     by_ref = {p.ref: p for p in parts}
 
     # Update mounting holes for 134 x 98 mm
@@ -218,6 +218,13 @@ def build_v2_parts() -> List[bp.Part]:
 
     # ---- Dedicated 24.80V (<=26.0V max!) 10A Output Buck Stage feeding CH1 & CH2 ----
     bp.add_lm5145_24v8_stage(parts, 14.0, 99.0, in_net="VBAT_BUS", out_net="VLOAD_24V", block="D3_OutReg_24V8")
+
+    # ---- Single-Point Star-Ground Tie (In1.Cu GND <-> B.Cu PGND via 0R 1206 jumper) ----
+    parts.append(bp.Part("R_NT1", "0R_1206_STAR", "R_1206_StarTie", "RC1206JR-070RL", "Yageo", "E_Aux_Power", 70.0, 87.0, 0, "F.Cu", 4.6, 2.2, 0.25,
+                         pads=[bp.PadDef("1", -1.5, 0.0, 1.2, 1.8, shape="roundrect", net="GND"),
+                               bp.PadDef("2", +1.5, 0.0, 1.2, 1.8, shape="roundrect", net="PGND")],
+                         extra_vias=[(-3.0, 0.0, "GND", 0.7, 0.35), (+3.0, 0.0, "PGND", 0.7, 0.35)],
+                         desc="Single-point star-ground tie linking In1.Cu GND and B.Cu PGND"))
 
     return parts
 
